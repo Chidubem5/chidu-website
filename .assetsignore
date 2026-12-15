@@ -1,2 +1,9 @@
 .git
 .git/**
+# Not part of the site: raw source photos, notes and tooling
+Nigeria/
+United States\ 
+projects/
+README.md
+wrangler.jsonc
+PXL_*.jpg

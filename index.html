@@ -5,18 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Chidubem Umeh: physicist, analyst, coder, and athlete. M.S. in Physics from UCF with research in adiabatic spintronics." />
+  <meta name="description" content="Chidubem Umeh: physicist (M.S., UCF), builder of Split Tank, Nigerian-American, heading into AI research." />
 
-  <!-- iOS/PWA: lets the site be "installed" to an iPhone home screen -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Chidubem Umeh" />
-  <meta name="theme-color" content="#7c3aed" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#D9C2AE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#17100D" media="(prefers-color-scheme: dark)" />
 
-  <!-- Open Graph / Twitter Card: link preview on iMessage, LinkedIn, etc. -->
   <meta property="og:title" content="Chidubem Umeh" />
-  <meta property="og:description" content="Physicist · Analyst · Coder · Explorer. M.S. in Physics from UCF with research in adiabatic spintronics." />
+  <meta property="og:description" content="Physicist, builder, and Nigerian-American heading into AI research." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chidu.dev" />
   <meta property="og:image" content="https://chidu.dev/images/og-image.jpg" />
@@ -26,23 +24,23 @@
   <meta property="og:site_name" content="chidu.dev" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Chidubem Umeh" />
-  <meta name="twitter:description" content="Physicist · Analyst · Coder · Explorer. M.S. in Physics from UCF." />
+  <meta name="twitter:description" content="Physicist, builder, and Nigerian-American heading into AI research." />
   <meta name="twitter:image" content="https://chidu.dev/images/og-image.jpg" />
 
-  <!-- JSON-LD structured data: lets Google show richer results
-       (name, education, profiles) for this page. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Chidubem Umeh",
+    "alternateName": "Chidu",
+    "description": "Physicist (M.S., University of Central Florida), builder of Split Tank, and Nigerian-American heading into AI research.",
     "url": "https://chidu.dev",
-    "image": "https://chidu.dev/images/modeling/headshot.webp",
+    "image": "https://chidu.dev/images/og-image.jpg",
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "University of Central Florida" },
       { "@type": "CollegeOrUniversity", "name": "Bates College" }
     ],
-    "knowsAbout": ["Physics", "Spintronics", "Data Science", "Quantitative Finance", "Python", "MATLAB"],
+    "knowsAbout": ["Physics", "Spintronics", "Artificial Intelligence", "Data Science", "Python", "MATLAB"],
     "sameAs": [
       "https://www.linkedin.com/in/chidubem-umeh/",
       "https://github.com/Chidubem5"
@@ -50,195 +48,239 @@
   }
   </script>
 
-  <title>Chidubem Umeh | Physicist &amp; Data Analyst</title>
+  <title>Chidubem Umeh, physicist and builder</title>
   <link rel="canonical" href="https://chidu.dev/" />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
-  <link rel="apple-touch-icon" href="images/favicon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="dns-prefetch" href="https://api.github.com" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2" />
 
-  <!-- preconnect: open the font CDN's TCP connection early so the actual
-       font request doesn't pay that latency when it arrives. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Set the theme before first paint so night visitors never see a flash of
+       the light palette. script.js owns the full logic (auto + manual toggle). -->
+  <script>
+    (function () {
+      var s = null; try { s = localStorage.getItem('themeOverride'); } catch (e) {}
+      var h = new Date().getHours();
+      document.documentElement.setAttribute('data-theme',
+        (s === 'light' || s === 'dark') ? s : (h >= 6 && h < 18 ? 'light' : 'dark'));
+    })();
+  </script>
+
+  <link rel="preload" as="image" href="images/hero/runway-cutout.webp" fetchpriority="high" />
+  <link rel="preload" href="/fonts/bricolage-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
 
-  <!-- Lets keyboard/screen-reader users skip the navbar and jump straight
-       to main content. Visually hidden until focused (see styles.css). -->
-  <a href="#home" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- Animated background — see initMirrorBg() in script.js -->
+  <!-- Animated infinity-mirror background (initMirrorBg in script.js) -->
   <canvas id="mirrorBg" aria-hidden="true"></canvas>
-
-  <!-- Brief pop-up confirmation (e.g. "Email copied!"), shown via showToast() -->
   <div id="toast" role="status" aria-live="polite"></div>
-
-  <!-- Fills with scroll % via script.js -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <nav class="navbar" id="navbar">
-
-    <a class="nav-brand" href="#home">
-      <!-- alt="" is intentional: the brand name is already clear from
-           context, so screen readers shouldn't announce "image: favicon.png" -->
-      <img src="images/favicon.png" alt="" class="nav-logo" />
-      <!-- Fallback initials shown only if the logo image fails to load -->
-      <span class="nav-initials" style="display:none">CU</span>
-    </a>
-
-    <div class="nav-right">
-      <div class="nav-dropdown" id="navDropdown">
-        <button class="nav-toggle" id="navToggle" aria-expanded="false">
-          Menu <span class="arrow">▾</span>
-        </button>
-        <div class="dropdown-menu" id="dropdownMenu">
-          <a href="#home"         class="drop-link">Home</a>
-          <a href="#about"        class="drop-link">About Me</a>
-          <a href="#publications" class="drop-link">Publications</a>
-          <a href="#research"     class="drop-link">Research</a>
-          <a href="#projects"     class="drop-link">Projects</a>
-          <a href="#certifications" class="drop-link">Certifications &amp; Volunteering</a>
-          <a href="/modeling/"    class="drop-link">Modeling Portfolio</a>
-          <div class="drop-divider"></div>
-          <!-- onclick="expandMoreAbout()" calls a JS function that opens
-               the collapsed "More About Me" section before scrolling to it. -->
-          <a href="#more-about-me" class="drop-link" onclick="expandMoreAbout()">More About Me</a>
-          <div class="drop-divider"></div>
-          <a href="#contact" class="drop-link">Contact Me</a>
-        </div>
-      </div>
-
-      <!-- Theme toggle button: clicking it runs applyTheme() in script.js.
-           The moon/sun emoji inside updates to match the current theme.
-           aria-label names the button for screen readers since its only
-           visible content is a decorative emoji (aria-hidden on the span). -->
-      <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle dark mode">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
+  <!-- Floating pill nav -->
+  <header class="navbar" id="navbar">
+    <a class="nav-brand" translate="no" href="#top">Chidubem Umeh<span class="nav-dot">.</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#chapter-me" data-spy="me">About</a>
+      <a href="#chapter-work" data-spy="work">Work</a>
+      <a href="#chapter-play" data-spy="play">Play</a>
+      <a href="#photos" data-spy="photos">Photos</a>
+    </nav>
+    <div class="nav-dropdown" id="navDropdown">
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="dropdownMenu">
+        All Sections <span class="arrow" aria-hidden="true">▾</span>
       </button>
-    </div>
-  </nav>
-
-  <!-- ── HOME (HERO) ── -->
-  <section id="home" class="hero">
-    <!-- Decorative blurred color orbs, pure CSS -->
-    <div class="hero-bg-orb orb-1"></div>
-    <div class="hero-bg-orb orb-2"></div>
-
-    <div class="hero-content">
-      <p class="hero-greeting">Hello, World. I'm</p>
-      <h1 class="hero-name">Chidubem Umeh</h1>
-
-      <!-- Typewriter effect — see cycleNickname() in script.js -->
-      <p class="hero-aka">
-        also known as <span class="nickname-wrap"><span id="nicknameDisplay" class="nickname-text"></span><span class="nickname-cursor">|</span></span>
-      </p>
-
-      <p class="hero-tagline">
-        Physicist &middot; Analyst &middot; Coder &middot; Explorer<br />
-        <span class="tagline-sub">Making sense of the world through science, data, and curiosity.</span>
-      </p>
-
-      <div class="hero-cta">
-        <a href="#about"    class="btn btn-primary">About Me</a>
-        <a href="#projects" class="btn btn-outline">My Projects</a>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <p class="drop-group">Me</p>
+        <a href="#about" class="drop-link">About</a>
+        <a href="#highlights" class="drop-link">Highlights</a>
+        <a href="#next" class="drop-link">Where I’m Going</a>
+        <p class="drop-group">Work</p>
+        <a href="#physics" class="drop-link">Physics</a>
+        <a href="#ai" class="drop-link">AI</a>
+        <a href="#splittank" class="drop-link">Split&nbsp;Tank</a>
+        <a href="#projects" class="drop-link">Projects</a>
+        <a href="#volunteering" class="drop-link">Certificates &amp; Volunteering</a>
+        <p class="drop-group">Play</p>
+        <a href="#sports" class="drop-link">Sports</a>
+        <a href="#anime" class="drop-link">Anime &amp; Manga</a>
+        <a href="#comedians" class="drop-link">Comedians</a>
+        <a href="#photos" class="drop-link">Pictures</a>
+        <a href="#travel" class="drop-link">Travel</a>
+        <a href="#books" class="drop-link">Books</a>
+        <a href="#quotes" class="drop-link">Quotes</a>
+        <a href="/modeling/" class="drop-link">Modeling Portfolio</a>
       </div>
     </div>
+    <button class="theme-btn" id="themeBtn" type="button" title="Dark mode" aria-label="Dark mode" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#contact" class="nav-cta">Let’s Talk</a>
+  </header>
 
-    <!-- Hidden on small phones via CSS -->
-    <div class="hero-scroll-hint">
-      <span>scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
+  <main id="main">
 
-  <!-- ── ABOUT ── -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-
-      <!-- The hero fills the first screen, so this photo is one scroll below
-           the fold, not above it — loading="lazy" lets the browser prioritize
-           fonts/CSS first. decoding="async" decodes off the main thread so
-           other content isn't blocked. -->
-      <div class="about-photo">
-        <img src="images/modeling/headshot.webp" alt="Chidubem Umeh" class="about-img" loading="lazy" decoding="async" />
+    <!-- ── HERO ──────────────────────────────────────────────────────
+         Giant name behind the runway cutout, warm glow, faint mirror.
+         The cutout and name drift with the pointer and on scroll
+         (initHero in script.js); everything is still with reduced motion. -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <canvas class="hero-mirror" id="heroMirror" aria-hidden="true"></canvas>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="sr-only">Chidubem Umeh</span>
+        <span class="hero-name" translate="no" aria-hidden="true">Chidubem</span>
+      </h1>
+      <img class="hero-figure" src="images/hero/runway-cutout.webp" width="569" height="1622"
+           alt="Chidubem on the runway in a tan kaftan and patterned cap, hands pressed together" fetchpriority="high" />
+      <div class="hero-text">
+        <p class="hero-greeting"><span class="hero-hello">Hello, World.</span> <span class="hero-iam">I’m Chidubem Umeh,</span></p>
+        <p class="hero-aka"><span class="sr-only">Also known as Chidu, Chid, Cheetos, Cheetahbem, OrlandoBem, Dubem, Dube Dube, Chi Chi, Umi, Umizoomi, Gigabem and Supremebem.</span><span aria-hidden="true">also known as </span><span class="nickname-wrap" aria-hidden="true" translate="no"><span id="nicknameDisplay" class="nickname-text"></span></span></p>
+        <blockquote class="hero-quote" id="heroQuote"></blockquote>
       </div>
+      <ul class="hero-links" aria-label="Elsewhere">
+        <li><a href="https://www.linkedin.com/in/chidubem-umeh/" target="_blank" rel="noopener noreferrer"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>LinkedIn</span></a></li>
+        <li><a href="#contact"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email</span></a></li>
+        <li><a href="https://github.com/Chidubem5" target="_blank" rel="noopener noreferrer"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a></li>
+        <li><a href="Umeh_Resume.pdf" download="Umeh_Resume.pdf"><svg class="hl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Resume</span></a></li>
+      </ul>
+    </section>
 
-      <div class="about-text">
-        <p>
-          Hey, I'm Chidubem! My name comes from the Igbo language and translates to
-          <em>"God Guide Me"</em> or <em>"I will follow in God's footsteps"</em>.
-          It's something I genuinely live by. I hold dual US and Nigerian citizenship,
-          and that blend of cultures has given me a perspective I wouldn't trade for anything.
+    <!-- ── STATEMENT + INTERESTS INDEX ───────────────────────────── -->
+    <section class="section statement" id="intro" aria-labelledby="introTitle">
+      <div class="container">
+        <p class="statement-text" id="introTitle">
+          I’m a physicist with Igbo roots. I build apps like Split&nbsp;Tank,
+          and I’m heading into AI research.
         </p>
-        <p>
-          I studied Physics at Bates College, picking up minors in Computer Science and
-          Mathematics along the way. In May 2026 I finished my Master's in Physics at the
-          University of Central Florida, where I worked in Dr. Enrique Del Barco's lab on
-          adiabatic spintronics. In plain terms, I studied how spin currents move
-          through antiferromagnetic materials. I was also part of NSBP and the Graduate
-          Society of Physics Students, which kept me connected to a great community of
-          scientists and engineers.
-        </p>
-        <p>
-          Outside of physics, I love digging into problems from every angle. I went through the
-          Erdős Institute Quant Finance Boot Camp and earned a Google Analytics certification
-          because honestly, I just find patterns fascinating wherever they show up. Financial
-          markets, social dynamics, data pipelines... if there's something to figure out, I'm
-          probably already thinking about it.
-        </p>
-        <p>
-          I also competed as a collegiate athlete at Bates, playing football as a Defensive End
-          and Outside Linebacker and running track in sprints, high jump, long jump, and shot put.
-          And I've had some incredible travel experiences too. My trips to India and South Africa
-          were service trips through Noble and Greenough School where I got to volunteer in
-          education and community health. Those trips really stuck with me.
-        </p>
-        <p>
-          Right now I'm exploring full-time opportunities in operations research, modeling
-          and simulation, and data science. If your team is working on problems like that,
-          I'd love to <a href="#contact" class="link">hear from you</a>.
-        </p>
-        <p class="about-languages">
-          <strong>Languages:</strong> English (Native) &nbsp;·&nbsp; Igbo (Working proficiency) &nbsp;·&nbsp; Spanish (Elementary)
-        </p>
+        <ul class="interests">
+          <li><a href="#physics"><span class="i-name">Physics</span><span class="i-desc">Spintronics at UCF, galaxies at Bates</span></a></li>
+          <li><a href="#ai"><span class="i-name">AI</span><span class="i-desc">Courses, projects, and how this site was built</span></a></li>
+          <li><a href="#splittank"><span class="i-name">Split&nbsp;Tank</span><span class="i-desc">The gas-splitting app I built and run</span></a></li>
+          <li><a href="#sports"><span class="i-name">Sports</span><span class="i-desc">Running, lifting and basketball, plus Bates football and track</span></a></li>
+          <li><a href="#anime"><span class="i-name">Anime</span><span class="i-desc">My top 10, ranked</span></a></li>
+          <li><a href="#comedians"><span class="i-name">Comedians</span><span class="i-desc">38 names, 2 lists</span></a></li>
+          <li><a href="#photos"><span class="i-name">Pictures</span><span class="i-desc">Modeling and photos through the years</span></a></li>
+          <li><a href="#travel"><span class="i-name">Travel</span><span class="i-desc">Nigeria, South Africa, the Dominican Republic</span></a></li>
+          <li><a href="#books"><span class="i-name">Books</span><span class="i-desc">What I’ve read lately, rated</span></a></li>
+          <li><a href="#quotes"><span class="i-name">Quotes</span><span class="i-desc">Words that stuck</span></a></li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="tag-list">
-          <span class="tag">Physics Research</span>
-          <span class="tag">Spintronics</span>
-          <span class="tag">Data Science</span>
-          <span class="tag">Quant Finance</span>
-          <span class="tag">Financial Analysis</span>
-          <span class="tag">Social Issues</span>
-          <span class="tag">Astronomy</span>
-          <span class="tag">NSBP</span>
-          <span class="tag">Python · SQL · MATLAB</span>
-          <span class="tag">UCF · Bates College</span>
+    <section class="chapter" id="chapter-me" aria-labelledby="ch-me">
+      <div class="container chapter-inner">
+        <p class="chapter-num" aria-hidden="true">01</p>
+        <h2 class="chapter-title" id="ch-me">Me</h2>
+        <p class="chapter-line">Who I am, what I’ve done, and where I’m headed.</p>
+        <ul class="chapter-links"><li><a href="#about">About</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#next">Where I’m Going</a></li></ul>
+      </div>
+    </section>
+
+    <!-- ── ABOUT ─────────────────────────────────────────────────── -->
+    <section class="section section-alt" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <figure class="about-photo">
+          <img src="images/modeling/headshot-640.webp" srcset="images/modeling/headshot-640.webp 640w, images/modeling/headshot.webp 1400w" sizes="(max-width: 860px) 90vw, 470px" data-full="images/modeling/headshot.webp" alt="Chidubem smiling in a black t-shirt" width="1400" height="933" loading="lazy" decoding="async" />
+        </figure>
+        <div class="about-text prose">
+          <h2 class="gloss" id="aboutTitle"><span class="gloss-ig" lang="ig" translate="no">Nnọọ</span> <span class="gloss-en">welcome</span></h2>
+          <p>
+            Hey, I’m Chidubem! My name comes from the Igbo language and translates to
+            <em>“God guide me”</em> or <em>“I will follow in God’s footsteps.”</em>
+            It’s something I genuinely live by. I hold dual US and Nigerian citizenship,
+            and that blend of cultures has given me a perspective I wouldn’t trade for anything.
+          </p>
+          <!-- Morpheme split below is a draft for Chidu to confirm. -->
+          <p class="name-gloss" aria-label="Chi means God, dube means guide, m means me">
+            <span><b lang="ig" translate="no">Chi</b><i>God</i></span>
+            <span><b lang="ig" translate="no">dube</b><i>guide</i></span>
+            <span><b lang="ig" translate="no">m</b><i>me</i></span>
+          </p>
+          <p>
+            I studied Physics at Bates College, picking up minors in Computer Science and
+            Mathematics along the way. In May 2026 I finished my Master’s in Physics at the
+            University of Central Florida, where I worked in Dr. Enrique Del Barco’s lab on
+            adiabatic spintronics. In plain terms, I studied how spin currents move
+            through antiferromagnetic materials.
+          </p>
+          <dl class="facts">
+            <div><dt>Languages</dt><dd>English (native), Igbo (working proficiency), Spanish (elementary)</dd></div>
+            <div><dt>Tools</dt><dd>Python, SQL, MATLAB, LaTeX</dd></div>
+            <div><dt>Communities</dt><dd>NSBP, Graduate Society of Physics Students</dd></div>
+          </dl>
+          <p class="about-cta">
+            <a href="Umeh_Resume.pdf" download="Umeh_Resume.pdf" class="btn btn-primary">Download Resume (PDF)</a>
+            <a href="https://www.linkedin.com/in/chidubem-umeh/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View LinkedIn</a>
+          </p>
         </div>
+      </div>
+    </section>
 
-        <div class="about-cta">
-          <a href="https://www.linkedin.com/in/chidubem-umeh/" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
-            <span class="linkedin-icon">in</span> View LinkedIn Profile
-          </a>
-          <a href="Umeh_Resume.pdf" download="Umeh_Resume.pdf" class="resume-btn">
-            ↓ Download Resume
-          </a>
+    <!-- ── HIGHLIGHTS (dated, newest first) ──────────────────────── -->
+    <section class="section" id="highlights" aria-labelledby="hlTitle">
+      <div class="container">
+        <h2 class="gloss" id="hlTitle"><span class="gloss-ig" lang="ig" translate="no">Mmeri</span> <span class="gloss-en">wins</span></h2>
+        <div class="highlights-layout">
+          <ol class="timeline">
+            <li><span class="t-date">May 2026</span><div><h3>M.S. in Physics, University of Central Florida</h3><p>Research on adiabatic spintronics in Dr. Enrique Del Barco’s lab, plus Physics I and II labs taught to 250+ undergraduates.</p></div></li>
+            <li><span class="t-date">Jul 2026</span><div><h3>Anthropic AI certificates</h3><p>AI Fluency (2 courses), Claude 101 and Claude&nbsp;Code 101. <a class="link" href="#ai">See them</a>.</p></div></li>
+            <li><span class="t-date">Nov 2025</span><div><h3>Erdős Institute Quant Finance Boot Camp</h3><p>Analyzed realized vs. implied volatility of the VanEck Africa index fund, presented as a paper and slideshow.</p></div></li>
+            <li><span class="t-date">2024 to 2026</span><div><h3>Guest reader, Southwood Head Start</h3><p>Bilingual reading sessions for preschoolers, recognized with 3 Certificates of Appreciation.</p></div></li>
+            <li><span class="t-date">2024</span><div><h3>Poster at the NSBP Annual Conference, Houston</h3><p>Spin ground state and optical excitations of a defect in hexagonal boron nitride.</p></div></li>
+            <li><span class="t-date">2022</span><div><h3>Senior thesis, Bates College</h3><p>A Python pipeline measuring star formation across a sample of 300,000 galaxies.</p></div></li>
+            <li><span class="t-date">2021</span><div><h3>Co-author, <em>Astrophysical Journal</em> 912, 11</h3><p>Compact starburst galaxies with outflows fast enough to escape them.</p></div></li>
+            <li><span class="t-date">2020</span><div><h3>Co-author, AAS Meeting #235</h3><p>How fast outflows shut down star formation in massive galaxies.</p></div></li>
+          </ol>
+          <figure class="highlights-photo">
+            <img width="1080" height="1920" src="images/modeling/modeling-8-640.webp" srcset="images/modeling/modeling-8-640.webp 640w, images/modeling/modeling-8.webp 1080w" sizes="(max-width: 860px) 90vw, 470px" data-full="images/modeling/modeling-8.webp" alt="Chidubem in a graduation cap in front of the UCF Knight statue" loading="lazy" decoding="async" />
+            <figcaption>Graduation day at UCF.</figcaption>
+          </figure>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ── WHERE I'M GOING (DRAFT copy, Chidu to edit) ────────────── -->
+    <section class="section section-alt next" id="next" aria-labelledby="nextTitle">
+      <div class="container narrow">
+        <h2 class="gloss" id="nextTitle"><span class="gloss-ig" lang="ig" translate="no">Ebe m na-aga</span> <span class="gloss-en">where I’m going</span></h2>
+        <p class="lede">
+          Next is AI research. Physics trained me to model systems I can’t see directly,
+          and I want to bring that to how AI systems learn and behave.
+        </p>
+        <p class="lede">
+          Alongside that, I’ll keep building small, useful products like Split&nbsp;Tank.
+        </p>
+        <p><a href="#contact" class="btn btn-primary">Talk to Me About AI Research</a></p>
+      </div>
+    </section>
 
-  <!-- ── PUBLICATIONS ─────────────────────────────────────────────── -->
-  <section id="publications" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Publications</h2>
-      <p class="section-sub">Research contributions and academic work</p>
-      <div class="pub-list">
+    <section class="chapter" id="chapter-work" aria-labelledby="ch-work">
+      <div class="container chapter-inner">
+        <p class="chapter-num" aria-hidden="true">02</p>
+        <h2 class="chapter-title" id="ch-work">Work</h2>
+        <p class="chapter-line">Physics research, AI, and the things I build.</p>
+        <ul class="chapter-links"><li><a href="#physics">Physics</a></li><li><a href="#ai">AI</a></li><li><a href="#splittank">Split&nbsp;Tank</a></li><li><a href="#projects">Projects</a></li><li><a href="#volunteering">Certificates &amp; Volunteering</a></li></ul>
+      </div>
+    </section>
 
-        <div class="pub-card">
+    <!-- ── PHYSICS ───────────────────────────────────────────────── -->
+    <section class="section" id="physics" aria-labelledby="physicsTitle">
+      <div class="container">
+        <h2 class="gloss" id="physicsTitle"><span class="gloss-ig">Physics</span></h2>
+        <p class="section-sub">Each paper has a summary for a general audience and one for a technical one.</p>
+        <h3 class="sub-heading">Research and teaching at UCF</h3>
+        <ul class="rows">
+          <li class="row"><h4 class="row-title">Adiabatic spintronics</h4><p class="row-desc">Researched spin current transport through antiferromagnetic materials via the inverse spin Hall effect (ISHE) in Dr. Enrique Del Barco’s lab at the University of Central Florida.</p></li>
+          <li class="row"><h4 class="row-title">TR-MOKE measurements</h4><p class="row-desc">Collaborated on time-resolved magneto-optic Kerr effect measurements with the University of Tampa Optics lab, operating equipment at cryogenic temperatures (~70&nbsp;K).</p></li>
+          <li class="row"><h4 class="row-title">Graduate teaching assistant</h4><p class="row-desc">Taught Physics I and II labs at UCF, guiding 250+ undergraduate students through experimental physics and data analysis.</p></li>
+        </ul>
+        <h3 class="sub-heading">Publications</h3>
+        <div class="pub-list">
+        <div class="pub-card" id="pub-nsbp-2024">
           <div class="pub-meta">
             <span class="pub-badge pub-badge-conference">Conference Poster</span>
             <span class="pub-year">2024</span>
@@ -249,31 +291,30 @@
             </a>
           </h4>
           <p class="pub-authors"><strong>Umeh, C.</strong>, Alcántara Ortigoza, M., Stolbov, S.</p>
-          <p class="pub-journal">National Society of Black Physicists (NSBP) Annual Conference &nbsp;&middot;&nbsp; Houston, TX &nbsp;&middot;&nbsp; <a href="NSBP_Poster_Template.pdf" target="_blank" rel="noopener" class="pub-link">Poster PDF</a></p>
-          <button class="pub-toggle" onclick="togglePubDesc(this)" aria-expanded="false">
-            <span class="pub-btn-text">Show description</span> <span class="pub-arrow">▾</span>
+          <p class="pub-journal">National Society of Black Physicists (NSBP) Annual Conference,  Houston, TX,  <a href="NSBP_Poster_Template.pdf" target="_blank" rel="noopener" class="pub-link">Poster PDF</a></p>
+          <button class="pub-toggle" type="button" aria-expanded="false">
+            <span class="pub-btn-text">Show Description</span> <span class="pub-arrow" aria-hidden="true">▾</span>
           </button>
           <div class="pub-desc">
             <div class="pub-desc-inner">
               <div>
                 <div class="pub-desc-section">
                   <p class="pub-audience-label">For a General Audience</p>
-                  <p>Quantum computers promise to solve problems that are completely out of reach for today's machines, but they require a fundamentally different kind of information storage: the qubit. Unlike a classical bit, which is either 0 or 1, a qubit exploits quantum mechanics to exist in both states simultaneously. One of the most exciting ways to build qubits is to engineer them into atomic-scale defects inside solid materials — microscopic imperfections in an otherwise perfect crystal where a small cluster of atoms behaves in a controllable quantum way.</p>
-                  <p>This poster investigates a specific defect in hexagonal boron nitride (hBN), a two-dimensional material prized for its large energy gap and its ability to host optically active defects. The defect, called V<sub>B</sub>O<sub>N</sub>, is formed by removing a boron atom and replacing a neighboring nitrogen atom with oxygen. Prior work predicted this arrangement would produce a magnetically useful "triplet" spin state — a configuration considered ideal for spin-qubit applications.</p>
-                  <p>Our calculations tell a different story. While a triplet state does exist, it turns out to be dynamically unstable: the crystal would spontaneously distort away from it. Following that distortion leads to a more stable "singlet" state that sits 0.24 eV lower in energy. Although this rules out V<sub>B</sub>O<sub>N</sub> as a spin qubit, it opens a different door — the singlet state produces a sharp, bright optical excitation at 2.5 eV (visible light), making this defect a promising candidate for a single-photon emitter, a key component in quantum communication and cryptography.</p>
+                  <p>Quantum computers promise to solve problems that are completely out of reach for today’s machines, but they require a fundamentally different kind of information storage: the qubit. Unlike a classical bit, which is either 0 or 1, a qubit exploits quantum mechanics to exist in both states simultaneously. One of the most exciting ways to build qubits is to engineer them into atomic-scale defects inside solid materials: microscopic imperfections in an otherwise perfect crystal where a small cluster of atoms behaves in a controllable quantum way.</p>
+                  <p>This poster investigates a specific defect in hexagonal boron nitride (hBN), a two-dimensional material prized for its large energy gap and its ability to host optically active defects. The defect, called V<sub>B</sub>O<sub>N</sub>, is formed by removing a boron atom and replacing a neighboring nitrogen atom with oxygen. Prior work predicted this arrangement would produce a magnetically useful “triplet” spin state: a configuration considered ideal for spin-qubit applications.</p>
+                  <p>Our calculations tell a different story. While a triplet state does exist, it turns out to be dynamically unstable: the crystal would spontaneously distort away from it. Following that distortion leads to a more stable “singlet” state that sits 0.24&nbsp;eV lower in energy. Although this rules out V<sub>B</sub>O<sub>N</sub> as a spin qubit, it opens a different door: the singlet state produces a sharp, bright optical excitation at 2.5&nbsp;eV (visible light), making this defect a promising candidate for a single-photon emitter, a key component in quantum communication and cryptography.</p>
                 </div>
                 <div class="pub-desc-section">
                   <p class="pub-audience-label">For a Technically Familiar Audience</p>
                   <p>We characterize the V<sub>B</sub>O<sub>N</sub> defect in 2D hexagonal boron nitride using a hierarchy of first-principles methods: DFT for structural relaxation and total energies, GW for quasiparticle corrections, and the Bethe-Salpeter equation (BSE) for the optical excitation spectrum. The supercell is a 5&times;5&times;1 hBN sheet; the defect comprises a B-vacancy with an adjacent O-substituted N-atom, yielding two dangling bonds and an even valence electron count.</p>
-                  <p>DFT confirms a triplet ground state consistent with prior reports, but phonon analysis reveals imaginary frequency modes in the triplet V<sub>B</sub>O<sub>N</sub> &mdash; a clear signature of dynamic instability. Displacing the structure along these imaginary phonon eigenvectors drives a transition to a singlet state that is 0.24 eV lower in total energy and exhibits no imaginary modes, confirming its dynamic stability. The singlet V<sub>B</sub>O<sub>N</sub> formation energy is 2.33 eV under both N-rich and N-poor conditions, far below the analogous V<sub>B</sub>C<sub>N</sub> defect (9.234 eV), indicating thermodynamically favorable formation in oxygen-containing growth environments.</p>
-                  <p>GW calculations reveal local in-gap states for the singlet configuration. BSE then yields a sharp excitonic resonance at h&nu; = 2.5 eV in Im(&epsilon;), with large oscillator strength in the in-plane (xx and yy) polarization channels; the zz contribution is negligible. This prominent, narrow optical feature positions V<sub>B</sub>O<sub>N</sub> as a strong single-photon emitter candidate in the visible range, even as the singlet ground state disqualifies it from spin-qubit applications requiring a non-zero spin.</p>
+                  <p>DFT confirms a triplet ground state consistent with prior reports, but phonon analysis reveals imaginary frequency modes in the triplet V<sub>B</sub>O<sub>N</sub>, a clear signature of dynamic instability. Displacing the structure along these imaginary phonon eigenvectors drives a transition to a singlet state that is 0.24&nbsp;eV lower in total energy and exhibits no imaginary modes, confirming its dynamic stability. The singlet V<sub>B</sub>O<sub>N</sub> formation energy is 2.33&nbsp;eV under both N-rich and N-poor conditions, far below the analogous V<sub>B</sub>C<sub>N</sub> defect (9.234&nbsp;eV), indicating thermodynamically favorable formation in oxygen-containing growth environments.</p>
+                  <p>GW calculations reveal local in-gap states for the singlet configuration. BSE then yields a sharp excitonic resonance at h&nu; = 2.5&nbsp;eV in Im(&epsilon;), with large oscillator strength in the in-plane (xx and yy) polarization channels; the zz contribution is negligible. This prominent, narrow optical feature positions V<sub>B</sub>O<sub>N</sub> as a strong single-photon emitter candidate in the visible range, even as the singlet ground state disqualifies it from spin-qubit applications requiring a non-zero spin.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" id="pub-thesis-2022">
           <div class="pub-meta">
             <span class="pub-badge pub-badge-thesis">Senior Thesis</span>
             <span class="pub-year">2022</span>
@@ -284,35 +325,34 @@
             </a>
           </h4>
           <p class="pub-authors"><strong>Umeh, C.</strong>, et al.</p>
-          <p class="pub-journal">Unpublished &nbsp;&middot;&nbsp; Bates College Senior Thesis &nbsp;&middot;&nbsp; <a href="cumeh_thesis.pdf" target="_blank" rel="noopener" class="pub-link">PDF</a></p>
-          <button class="pub-toggle" onclick="togglePubDesc(this)" aria-expanded="false">
-            <span class="pub-btn-text">Show description</span> <span class="pub-arrow">▾</span>
+          <p class="pub-journal">Unpublished,  Bates College Senior Thesis,  <a href="cumeh_thesis.pdf" target="_blank" rel="noopener" class="pub-link">PDF</a></p>
+          <button class="pub-toggle" type="button" aria-expanded="false">
+            <span class="pub-btn-text">Show Description</span> <span class="pub-arrow" aria-hidden="true">▾</span>
           </button>
           <div class="pub-desc">
             <div class="pub-desc-inner">
               <div>
                 <div class="pub-desc-section">
                   <p class="pub-audience-label">For a General Audience</p>
-                  <p>Galaxies like our Milky Way are surprisingly bad at making stars. Even though galaxies contain enormous amounts of gas — the raw material for stars — only a tiny fraction of it ever becomes one. Scientists believe a major culprit is galactic outflows: powerful winds of gas that get ejected from a galaxy, taking potential star-forming material with them and slowing the whole process down.</p>
-                  <p>This thesis investigates those outflows by studying a sample of 300,000 galaxies drawn from a massive sky survey called eBOSS. The goal is to understand how a galaxy's size (measured by stellar mass) and its rate of star formation connect to how fast gas is being blown out of it.</p>
-                  <p>To measure star formation, I rely on a specific wavelength of light called H-alpha, which is emitted when hydrogen atoms get energized by newborn stars and then release that energy as light. By measuring how bright this light is, one can calculate how many stars a galaxy is currently producing. A complication is that cosmic dust absorbs some of this light — particularly at shorter wavelengths — making galaxies look dimmer than they really are. I developed careful mathematical corrections to account for this dust and recover the true star formation rates.</p>
+                  <p>Galaxies like our Milky Way are surprisingly bad at making stars. Even though galaxies contain enormous amounts of gas, the raw material for stars, only a tiny fraction of it ever becomes one. Scientists believe a major culprit is galactic outflows: powerful winds of gas that get ejected from a galaxy, taking potential star-forming material with them and slowing the whole process down.</p>
+                  <p>This thesis investigates those outflows by studying a sample of 300,000 galaxies drawn from a massive sky survey called eBOSS. The goal is to understand how a galaxy’s size (measured by stellar mass) and its rate of star formation connect to how fast gas is being blown out of it.</p>
+                  <p>To measure star formation, I rely on a specific wavelength of light called H-alpha, which is emitted when hydrogen atoms get energized by newborn stars and then release that energy as light. By measuring how bright this light is, one can calculate how many stars a galaxy is currently producing. A complication is that cosmic dust absorbs some of this light, particularly at shorter wavelengths, making galaxies look dimmer than they really are. I developed careful mathematical corrections to account for this dust and recover the true star formation rates.</p>
                   <p>The main finding is that the galaxies forming stars most rapidly are also the dustiest, which means the dust correction is especially important for the most active galaxies. This work lays the groundwork for follow-up research that will stack thousands of galaxy spectra together to directly measure how fast gas is being expelled, and whether faster star formation leads to faster outflows.</p>
-                  <p>Completing this research took more than an understanding of space — it took code. I built the Python pipeline that processed and analyzed data from hundreds of thousands of galaxies: reading large datasets, applying mathematical corrections for dust, calculating luminosities, and generating every plot and figure in the thesis. On the astronomy side, it meant understanding how light interacts with matter at the atomic level, how to read a spectrum as a galaxy's chemical and kinematic fingerprint, and how to account for redshift — the stretching of light from distant galaxies caused by the universe's expansion. Tying it together meant translating physical theory into working code, then critically checking whether the results actually made physical sense.</p>
+                  <p>Completing this research took more than an understanding of space: it took code. I built the Python pipeline that processed and analyzed data from hundreds of thousands of galaxies: reading large datasets, applying mathematical corrections for dust, calculating luminosities, and generating every plot and figure in the thesis. On the astronomy side, it meant understanding how light interacts with matter at the atomic level, how to read a spectrum as a galaxy’s chemical and kinematic fingerprint, and how to account for redshift: the stretching of light from distant galaxies caused by the universe’s expansion. Tying it together meant translating physical theory into working code, then critically checking whether the results actually made physical sense.</p>
                 </div>
                 <div class="pub-desc-section">
                   <p class="pub-audience-label">For a Technically Familiar Audience</p>
                   <p>This thesis establishes the observational and computational pipeline for characterizing stellar mass, star formation rate (SFR), and gas outflow velocity across a sample of ~300,000 star-forming galaxies from the eBOSS survey (0.4 &lt; z &lt; 1.2), representing roughly 10% of the total eBOSS target catalog.</p>
-                  <p>The core methodology centers on dust-corrected hydrogen recombination line luminosities as SFR tracers. For galaxies at z &lt; 0.58, where H-alpha falls within the spectrograph's wavelength range (360–1000 nm, R ~ 2000), the Balmer decrement (H-alpha/H-beta) is used to compute color excess E(B-V) following the Momcheva et al. (2013) attenuation framework. With k(H-alpha) = 3.33 and k(H-beta) = 4.60, dust correction factors reaching ~100x are applied to recover intrinsic H-alpha flux. SFR is then derived via the Kennicutt &amp; Evans (2012) calibration: log(SFR) = log(L_H&#945;) &minus; 41.27</p>
-                  <p>For galaxies at z &gt; 0.58, where H-alpha redshifts out of the detector range, the H-beta/H-gamma ratio serves as the Balmer decrement proxy, with corrected H-beta luminosity scaled by 2.86 to approximate intrinsic H-alpha luminosity. A consistent result across both redshift regimes is the positive correlation between emission-line luminosity and dust attenuation — higher SFR galaxies exhibit systematically larger Balmer decrements, consistent with the picture that the most intensely star-forming systems are embedded in dustier ISM environments.</p>
-                  <p>This work is explicitly framed as the SFR characterization stage of a larger project. The subsequent phase will perform spectral stacking in bins of SFR and stellar mass to measure outflow velocities from blueshifted absorption features — enabling direct empirical tests of competing outflow scaling relations (e.g., velocity scaling with stellar mass per Oppenheimer &amp; Dave 2006, vs. star formation surface density per Heckman et al. 2015).</p>
-                  <p>I built this pipeline entirely in Python, using Astropy to handle the FITS-format spectroscopic data. That meant implementing flux extraction, signal-to-noise filtering (SNR &gt; 3 on both H-alpha and H-beta), Balmer decrement calculations, attenuation curve evaluations, and luminosity distance conversions across the full 300,000-object sample. On the astrophysics side, it demanded fluency in nebular emission physics, ISM dust attenuation modeling, cosmological distance and lookback-time calculations under the FLRW framework, and the observational constraints imposed by fixed spectrograph wavelength coverage — specifically, knowing when and why to switch Balmer tracers as a function of redshift.</p>
+                  <p>The core methodology centers on dust-corrected hydrogen recombination line luminosities as SFR tracers. For galaxies at z &lt; 0.58, where H-alpha falls within the spectrograph’s wavelength range (360–1000 nm, R ~ 2000), the Balmer decrement (H-alpha/H-beta) is used to compute color excess E(B-V) following the Momcheva et al. (2013) attenuation framework. With k(H-alpha) = 3.33 and k(H-beta) = 4.60, dust correction factors reaching ~100x are applied to recover intrinsic H-alpha flux. SFR is then derived via the Kennicutt &amp; Evans (2012) calibration: log(SFR) = log(L_H&#945;) &minus; 41.27</p>
+                  <p>For galaxies at z &gt; 0.58, where H-alpha redshifts out of the detector range, the H-beta/H-gamma ratio serves as the Balmer decrement proxy, with corrected H-beta luminosity scaled by 2.86 to approximate intrinsic H-alpha luminosity. A consistent result across both redshift regimes is the positive correlation between emission-line luminosity and dust attenuation: higher SFR galaxies exhibit systematically larger Balmer decrements, consistent with the picture that the most intensely star-forming systems are embedded in dustier ISM environments.</p>
+                  <p>This work is explicitly framed as the SFR characterization stage of a larger project. The subsequent phase will perform spectral stacking in bins of SFR and stellar mass to measure outflow velocities from blueshifted absorption features, enabling direct empirical tests of competing outflow scaling relations (e.g., velocity scaling with stellar mass per Oppenheimer &amp; Dave 2006, vs. star formation surface density per Heckman et al. 2015).</p>
+                  <p>I built this pipeline entirely in Python, using Astropy to handle the FITS-format spectroscopic data. That meant implementing flux extraction, signal-to-noise filtering (SNR &gt; 3 on both H-alpha and H-beta), Balmer decrement calculations, attenuation curve evaluations, and luminosity distance conversions across the full 300,000-object sample. On the astrophysics side, it demanded fluency in nebular emission physics, ISM dust attenuation modeling, cosmological distance and lookback-time calculations under the FLRW framework, and the observational constraints imposed by fixed spectrograph wavelength coverage: specifically, knowing when and why to switch Balmer tracers as a function of redshift.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" id="pub-apj-2021">
           <div class="pub-meta">
             <span class="pub-badge pub-badge-journal">Journal Article</span>
             <span class="pub-year">2021</span>
@@ -324,36 +364,35 @@
           </h4>
           <p class="pub-authors">Diamond-Stanic et al. (incl. <strong>C. Umeh</strong>)</p>
           <p class="pub-journal">
-            <em>Astrophysical Journal</em>, 912, 11 &nbsp;&middot;&nbsp;
-            <a href="https://doi.org/10.3847/1538-4357/abe935" target="_blank" rel="noopener noreferrer" class="pub-doi">DOI ↗</a>
+            <em>Astrophysical Journal</em>, 912, 11, 
+            <a href="https://doi.org/10.3847/1538-4357/abe935" target="_blank" rel="noopener noreferrer" class="pub-doi">DOI <span aria-hidden="true">↗</span></a>
           </p>
-          <button class="pub-toggle" onclick="togglePubDesc(this)" aria-expanded="false">
-            <span class="pub-btn-text">Show description</span> <span class="pub-arrow">▾</span>
+          <button class="pub-toggle" type="button" aria-expanded="false">
+            <span class="pub-btn-text">Show Description</span> <span class="pub-arrow" aria-hidden="true">▾</span>
           </button>
           <div class="pub-desc">
             <div class="pub-desc-inner">
               <div>
                 <div class="pub-desc-section">
                   <p class="pub-audience-label">For a General Audience</p>
-                  <p>When we think about galaxies, we tend to imagine slow, majestic systems evolving over billions of years. But some galaxies are caught in an extreme and brief phase of activity — forming stars at a furious rate while simultaneously blasting gas outward at extraordinary speeds. This paper focuses on 12 of these rare, compact starburst galaxies, observed using the Hubble Space Telescope, located billions of light years away.</p>
-                  <p>What makes these galaxies remarkable is the sheer violence of their outflows. Gas is being ejected at speeds between 1,000 and 3,000 kilometers per second — fast enough that it can escape the galaxy entirely and travel into the vast space surrounding it. To put that in perspective, that is roughly 0.3% to 1% the speed of light. The central regions of these galaxies are also extraordinarily dense and compact, with half their light coming from a region only about 100 light years across — tiny by galactic standards.</p>
-                  <p>The central question the paper tries to answer is: what is actually launching these outflows? To investigate this, the authors measured the escape velocity at the center of each galaxy — essentially, how fast something would need to move to break free of the galaxy's gravitational pull. Strikingly, the observed outflow speeds are about twice as fast as the central escape velocity. This tells us that whatever is driving these winds is extraordinarily powerful, powerful enough to not only eject gas from the galaxy's core but to send it far out into the surrounding cosmic environment, potentially never to return.</p>
-                  <p>The paper also finds that the density of stars packed into these galactic cores is near a theoretical maximum known as the Eddington limit — the point at which radiation pressure from stars can push outward as strongly as gravity pulls inward. This gives a strong hint that radiation pressure from the intense burst of star formation may be one of the key engines driving these violent outflows.</p>
+                  <p>When we think about galaxies, we tend to imagine slow, majestic systems evolving over billions of years. But some galaxies are caught in an extreme and brief phase of activity: forming stars at a furious rate while simultaneously blasting gas outward at extraordinary speeds. This paper focuses on 12 of these rare, compact starburst galaxies, observed using the Hubble Space Telescope, located billions of light years away.</p>
+                  <p>What makes these galaxies remarkable is the sheer violence of their outflows. Gas is being ejected at speeds between 1,000 and 3,000&nbsp;kilometers per second: fast enough that it can escape the galaxy entirely and travel into the vast space surrounding it. To put that in perspective, that is roughly 0.3% to 1% the speed of light. The central regions of these galaxies are also extraordinarily dense and compact, with half their light coming from a region only about 100 light years across: tiny by galactic standards.</p>
+                  <p>The central question the paper tries to answer is: what is actually launching these outflows? To investigate this, the authors measured the escape velocity at the center of each galaxy: essentially, how fast something would need to move to break free of the galaxy’s gravitational pull. Strikingly, the observed outflow speeds are about twice as fast as the central escape velocity. This tells us that whatever is driving these winds is extraordinarily powerful, powerful enough to not only eject gas from the galaxy’s core but to send it far out into the surrounding cosmic environment, potentially never to return.</p>
+                  <p>The paper also finds that the density of stars packed into these galactic cores is near a theoretical maximum known as the Eddington limit: the point at which radiation pressure from stars can push outward as strongly as gravity pulls inward. This gives a strong hint that radiation pressure from the intense burst of star formation may be one of the key engines driving these violent outflows.</p>
                   <p>The authors speculate that these galaxies represent a dramatic transitional moment in galactic evolution, and that they may eventually settle into a particular class of older, quieter elliptical galaxies seen in the present-day universe. This research was made possible through Hubble Space Telescope imaging across multiple wavelengths of light, from near-ultraviolet to near-infrared, allowing the team to disentangle the properties of the young starburst component from the older underlying galaxy. I contributed by writing Python code to process the imaging data and producing the scientific visualizations that helped communicate and interpret the results.</p>
                 </div>
                 <div class="pub-desc-section">
                   <p class="pub-audience-label">For a Technically Familiar Audience</p>
-                  <p>This paper presents multiband Hubble Space Telescope imaging spanning rest-frame near-UV through near-IR (&lambda;_rest = 0.3–1.1 &mu;m) for 12 compact starburst galaxies at z = 0.4–0.8 with stellar masses M* ~ 10<sup>11</sup> solar masses. These systems are driving some of the most extreme galactic outflows known, with maximum outflow velocities v_max = 1,000–3,000 km/s, and their light profiles are dominated by an ultra-compact starburst component with half-light radii of only ~100 pc.</p>
-                  <p>The central scientific objective is to constrain the physical mechanisms responsible for launching these fast outflows by characterizing conditions within the central kiloparsec. Stellar population synthesis modeling reveals that this compact central component contributes roughly 25% of the total stellar mass despite its small physical extent. Critically, the derived central escape velocities v_esc,central ~ 900 km/s are a factor of ~2 below the observed outflow velocities — a result that places strong constraints on the driving mechanism, requiring a physical process capable of accelerating gas well beyond what gravitational potential alone would suggest as a ceiling. This firmly establishes that a significant fraction of the outflowing material has sufficient kinetic energy to reach the circumgalactic medium and potentially achieve true escape from the halo entirely.</p>
+                  <p>This paper presents multiband Hubble Space Telescope imaging spanning rest-frame near-UV through near-IR (&lambda;_rest = 0.3–1.1 &mu;m) for 12 compact starburst galaxies at z = 0.4–0.8 with stellar masses M* ~ 10<sup>11</sup> solar masses. These systems are driving some of the most extreme galactic outflows known, with maximum outflow velocities v_max = 1,000–3,000&nbsp;km/s, and their light profiles are dominated by an ultra-compact starburst component with half-light radii of only ~100 pc.</p>
+                  <p>The central scientific objective is to constrain the physical mechanisms responsible for launching these fast outflows by characterizing conditions within the central kiloparsec. Stellar population synthesis modeling reveals that this compact central component contributes roughly 25% of the total stellar mass despite its small physical extent. Critically, the derived central escape velocities v_esc,central ~ 900&nbsp;km/s are a factor of ~2 below the observed outflow velocities: a result that places strong constraints on the driving mechanism, requiring a physical process capable of accelerating gas well beyond what gravitational potential alone would suggest as a ceiling. This firmly establishes that a significant fraction of the outflowing material has sufficient kinetic energy to reach the circumgalactic medium and potentially achieve true escape from the halo entirely.</p>
                   <p>The measured central stellar mass surface densities &Sigma;_e,central ~ 3&times;10<sup>11</sup> solar masses per kpc<sup>2</sup> are comparable to theoretical Eddington limit estimates, raising the possibility that radiation pressure on dust is a significant contributor to the outflow driving. The &Sigma;_1 surface densities within the central kiloparsec are consistent with those of compact massive galaxies across 0.5 &lt; z &lt; 3.0. Compared to both red nuggets and blue nuggets at z ~ 2, these galaxies show systematically smaller effective radii at fixed stellar mass, which the authors attribute to the photometric dominance of the young starburst component and the improved physical resolution afforded by observing rest-frame optical emission at z ~ 0.6 rather than z ~ 2.</p>
-                  <p>The authors compare these systems against theoretical formation scenarios including major mergers and violent disk instability, and speculate that these compact starbursts are progenitors of local power-law ellipticals with prominent stellar cusps — placing them at a pivotal evolutionary juncture between gas-rich, star-forming systems and quiescent early-type galaxies. The analysis pipeline underlying these results was built in Python, with contributions including data reduction, stellar population fitting, surface brightness profile decomposition, and the generation of scientific visualizations using standard astronomical Python packages such as NumPy, Matplotlib, and Astropy.</p>
+                  <p>The authors compare these systems against theoretical formation scenarios including major mergers and violent disk instability, and speculate that these compact starbursts are progenitors of local power-law ellipticals with prominent stellar cusps: placing them at a pivotal evolutionary juncture between gas-rich, star-forming systems and quiescent early-type galaxies. The analysis pipeline underlying these results was built in Python, with contributions including data reduction, stellar population fitting, surface brightness profile decomposition, and the generation of scientific visualizations using standard astronomical Python packages such as NumPy, Matplotlib, and Astropy.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" id="pub-aas-2020">
           <div class="pub-meta">
             <span class="pub-badge pub-badge-conference">Conference Abstract</span>
             <span class="pub-year">2020</span>
@@ -365,593 +404,655 @@
           </h4>
           <p class="pub-authors">Bradna et al. (incl. <strong>C. Umeh</strong>)</p>
           <p class="pub-journal">
-            American Astronomical Society Meeting #235, ID 111.05 &nbsp;&middot;&nbsp;
-            <em>Bulletin of the American Astronomical Society</em>, Vol. 52, No. 1 &nbsp;&middot;&nbsp;
-            <a href="https://ui.adsabs.harvard.edu/abs/2020AAS...23511105B/abstract" target="_blank" rel="noopener noreferrer" class="pub-doi">ADS ↗</a>
+            American Astronomical Society Meeting #235, ID 111.05, 
+            <em>Bulletin of the American Astronomical Society</em>, Vol. 52, No. 1, 
+            <a href="https://ui.adsabs.harvard.edu/abs/2020AAS...23511105B/abstract" target="_blank" rel="noopener noreferrer" class="pub-doi">ADS <span aria-hidden="true">↗</span></a>
           </p>
-          <button class="pub-toggle" onclick="togglePubDesc(this)" aria-expanded="false">
-            <span class="pub-btn-text">Show description</span> <span class="pub-arrow">▾</span>
+          <button class="pub-toggle" type="button" aria-expanded="false">
+            <span class="pub-btn-text">Show Description</span> <span class="pub-arrow" aria-hidden="true">▾</span>
           </button>
           <div class="pub-desc">
             <div class="pub-desc-inner">
               <div>
                 <div class="pub-desc-section">
                   <p class="pub-audience-label">For a General Audience</p>
-                  <p>One of the biggest unsolved mysteries in astronomy is understanding how massive galaxies stop forming stars. Most large galaxies we see today are essentially "dead" — they stopped producing new stars billions of years ago and have remained quiet ever since. But how did they get there? Something had to shut the process down, and this paper investigates one of the most compelling suspects: violent outflows of gas driven by intense bursts of star formation.</p>
-                  <p>The paper focuses on a sample of about a dozen massive, compact galaxies that are caught in what appears to be a pivotal transitional moment. These galaxies were recently forming stars at an extraordinary rate, but their current optical signatures suggest that star formation has already begun to fade. At the same time, they are hurling gas outward at speeds exceeding 1,000 kilometers per second — fast enough to strip a galaxy of the very fuel it needs to keep making stars.</p>
-                  <p>To study these galaxies, the team used data from two major observatories — the Sloan Digital Sky Survey and the Keck Telescope — alongside observations spanning from ultraviolet to infrared light. By examining the way certain wavelengths of light are absorbed by outflowing gas, the researchers were able to trace the structure and speed of these winds. They found that the outflowing gas appears to form a shell-like structure that covers a large fraction of the galaxy, consistent with gas being swept up and expelled in a powerful wave.</p>
-                  <p>The central conclusion is that there is a tight connection between the shutting down of star formation and the expulsion of gas reserves through these outflows. In other words, the outflows are not just a side effect of intense star formation — they may be actively causing it to stop by removing the raw material needed to make new stars. The paper also examines which physical processes — including supernova explosions, stellar winds, radiation pressure, cosmic rays, and black hole activity — are capable of accelerating gas to the observed speeds, placing meaningful constraints on each.</p>
-                  <p>This research was made possible through a combination of spectroscopic analysis and multi-wavelength photometric modeling, requiring contributors to work across a broad range of data types and physical scales. My role involved Python-based data analysis and building the scientific visualizations — translating complex multi-wavelength datasets into interpretable figures that supported the team's broader conclusions.</p>
+                  <p>One of the biggest unsolved mysteries in astronomy is understanding how massive galaxies stop forming stars. Most large galaxies we see today are essentially “dead”: they stopped producing new stars billions of years ago and have remained quiet ever since. But how did they get there? Something had to shut the process down, and this paper investigates one of the most compelling suspects: violent outflows of gas driven by intense bursts of star formation.</p>
+                  <p>The paper focuses on a sample of about a dozen massive, compact galaxies that are caught in what appears to be a pivotal transitional moment. These galaxies were recently forming stars at an extraordinary rate, but their current optical signatures suggest that star formation has already begun to fade. At the same time, they are hurling gas outward at speeds exceeding 1,000&nbsp;kilometers per second: fast enough to strip a galaxy of the very fuel it needs to keep making stars.</p>
+                  <p>To study these galaxies, the team used data from two major observatories, the Sloan Digital Sky Survey and the Keck Telescope, alongside observations spanning from ultraviolet to infrared light. By examining the way certain wavelengths of light are absorbed by outflowing gas, the researchers were able to trace the structure and speed of these winds. They found that the outflowing gas appears to form a shell-like structure that covers a large fraction of the galaxy, consistent with gas being swept up and expelled in a powerful wave.</p>
+                  <p>The central conclusion is that there is a tight connection between the shutting down of star formation and the expulsion of gas reserves through these outflows. In other words, the outflows are not just a side effect of intense star formation: they may be actively causing it to stop by removing the raw material needed to make new stars. The paper also examines which physical processes, including supernova explosions, stellar winds, radiation pressure, cosmic rays, and black hole activity, are capable of accelerating gas to the observed speeds, placing meaningful constraints on each.</p>
+                  <p>This research was made possible through a combination of spectroscopic analysis and multi-wavelength photometric modeling, requiring contributors to work across a broad range of data types and physical scales. My role involved Python-based data analysis and building the scientific visualizations: translating complex multi-wavelength datasets into interpretable figures that supported the team’s broader conclusions.</p>
                 </div>
                 <div class="pub-desc-section">
                   <p class="pub-audience-label">For a Technically Familiar Audience</p>
-                  <p>This paper addresses the poorly understood transition of massive galaxies from actively star-forming to quiescent, using a sample of ~12 compact starburst galaxies known to be driving large-scale outflows with v &gt; 1,000 km/s. The dataset combines optical spectroscopy from SDSS and Keck with UV-through-IR photometry, enabling a joint analysis of emission-line diagnostics and spectral energy distribution (SED) modeling.</p>
-                  <p>SED fitting reveals that these galaxies hosted extraordinarily high star formation rates in the recent past, yet their current optical emission lines are surprisingly weak — a signature consistent with rapid quenching of the recent starburst. This combination places these systems in a brief and rarely observed post-starburst transitional phase, making them valuable laboratories for studying feedback-driven quenching in real time.</p>
+                  <p>This paper addresses the poorly understood transition of massive galaxies from actively star-forming to quiescent, using a sample of ~12 compact starburst galaxies known to be driving large-scale outflows with v &gt; 1,000&nbsp;km/s. The dataset combines optical spectroscopy from SDSS and Keck with UV-through-IR photometry, enabling a joint analysis of emission-line diagnostics and spectral energy distribution (SED) modeling.</p>
+                  <p>SED fitting reveals that these galaxies hosted extraordinarily high star formation rates in the recent past, yet their current optical emission lines are surprisingly weak: a signature consistent with rapid quenching of the recent starburst. This combination places these systems in a brief and rarely observed post-starburst transitional phase, making them valuable laboratories for studying feedback-driven quenching in real time.</p>
                   <p>Outflow properties are characterized through interstellar absorption-line profiles, which provide kinematic information on the cool gas phase of the wind. The analysis reveals large covering fractions that vary systematically as a function of velocity, a signature consistent with a swept-up shell model of outflowing interstellar gas rather than a smooth, volume-filling wind. This geometric and kinematic structure has direct implications for estimating mass outflow rates and the efficiency with which these winds can deplete the interstellar gas reservoir.</p>
-                  <p>The absorption-line profiles are further used to constrain the physical driving mechanisms — supernovae, stellar winds, radiation pressure, cosmic rays, and AGN accretion — by comparing observed outflow velocities and momentum fluxes against the predictions of each scenario. The close correspondence between the quenching of the starburst and the observed gas expulsion strongly implicates feedback-driven outflows as a direct causal agent in star formation suppression, rather than a coincidental byproduct. This positions the sample as observational evidence for the kind of rapid, feedback-induced quenching invoked in theoretical models of massive galaxy evolution.</p>
+                  <p>The absorption-line profiles are further used to constrain the physical driving mechanisms, supernovae, stellar winds, radiation pressure, cosmic rays, and AGN accretion, by comparing observed outflow velocities and momentum fluxes against the predictions of each scenario. The close correspondence between the quenching of the starburst and the observed gas expulsion strongly implicates feedback-driven outflows as a direct causal agent in star formation suppression, rather than a coincidental byproduct. This positions the sample as observational evidence for the kind of rapid, feedback-induced quenching invoked in theoretical models of massive galaxy evolution.</p>
                   <p>The analysis pipeline was implemented in Python, with contributions including multi-wavelength photometric data handling, SED fitting support, absorption-line profile analysis, and the generation of publication-quality visualizations using standard scientific Python packages including NumPy, Matplotlib, and Astropy.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── RESEARCH ──────────────────────────────────────────────────
-       Split from Projects so the nav can link straight to it, and so
-       "Projects" (below) isn't misleadingly led by research/teaching cards. -->
-  <section id="research" class="section">
-    <div class="container">
-      <h2 class="section-title">Research &amp; Teaching</h2>
-      <p class="section-sub">My graduate work in the lab and classroom at UCF</p>
-
-      <!-- Written directly in HTML since the content doesn't change. -->
-      <div class="research-grid">
-        <div class="research-card">
-          <div class="research-icon">⚛️</div>
-          <div class="research-body">
-            <h4>Adiabatic Spintronics</h4>
-            <p>Researched spin current transport through antiferromagnetic materials via the inverse spin Hall effect (ISHE) in Dr. Enrique Del Barco's lab at the University of Central Florida.</p>
+    <!-- ── AI ────────────────────────────────────────────────────── -->
+    <section class="section section-alt" id="ai" aria-labelledby="aiTitle">
+      <div class="container">
+        <h2 class="gloss" id="aiTitle"><span class="gloss-ig">AI</span></h2>
+        <div class="split">
+          <div class="prose">
+            <!-- DRAFT: interest paragraph for Chidu to edit. -->
+            <p class="lede">
+              I use AI every day, and I want to research how it works.
+            </p>
+            <h3 class="sub-heading">Built with AI</h3>
+            <p>
+              This site was built entirely through conversations with Claude&nbsp;Code, Anthropic’s AI coding agent.
+              Every layout, animation and fix started as a sentence I typed. No code was written by hand.
+            </p>
+            <!-- AI projects: add Chidu's public AI projects here as .row items once he lists them. -->
           </div>
-        </div>
-        <div class="research-card">
-          <div class="research-icon">🔬</div>
-          <div class="research-body">
-            <h4>TR-MOKE Measurements</h4>
-            <p>Collaborated on time-resolved magneto-optic Kerr effect measurements with the University of Tampa Optics lab, operating equipment at cryogenic temperatures (~70 K).</p>
-          </div>
-        </div>
-        <div class="research-card">
-          <div class="research-icon">🧑‍🏫</div>
-          <div class="research-body">
-            <h4>Graduate Teaching Assistant</h4>
-            <p>Taught Physics I and II labs at UCF, guiding 250+ undergraduate students through experimental physics and data analysis.</p>
+          <div>
+            <h3 class="sub-heading">Certificates</h3>
+            <ul class="rows rows-tight">
+              <li class="row"><a class="row-title link" href="https://verify.skilljar.com/c/qv3wudb37zt5" target="_blank" rel="noopener noreferrer">AI Fluency: Framework &amp; Foundations</a><p class="row-meta">Anthropic, Jul 2026</p></li>
+              <li class="row"><a class="row-title link" href="https://verify.skilljar.com/c/jv83dzfahsut" target="_blank" rel="noopener noreferrer">AI Fluency: AI Capabilities and Limitations</a><p class="row-meta">Anthropic, Jul 2026</p></li>
+              <li class="row"><a class="row-title link" href="https://verify.skilljar.com/c/8kbwcosbn3qj" target="_blank" rel="noopener noreferrer">Claude 101</a><p class="row-meta">Anthropic, Jul 2026</p></li>
+              <li class="row"><a class="row-title link" href="https://verify.skilljar.com/c/yj7kan3cm532" target="_blank" rel="noopener noreferrer">Claude&nbsp;Code 101</a><p class="row-meta">Anthropic, Jul 2026</p></li>
+            </ul>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ── PROJECTS ── -->
-  <section id="projects" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Projects</h2>
-      <p class="section-sub">Latest work from <a href="https://github.com/Chidubem5" target="_blank" rel="noopener noreferrer" class="link">GitHub ↗</a></p>
-      <div class="projects-grid" id="projectsGrid">
-        <!-- Rendered by JS: renderProjects() in script.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CERTIFICATIONS & VOLUNTEERING ────────────────────────────── -->
-  <section id="certifications" class="section">
-    <div class="container">
-      <h2 class="section-title">Certifications &amp; Volunteering</h2>
-
-      <div class="projects-grid">
-        <a class="project-card" href="https://www.erdosinstitute.org/certificates/fall-2025/quant-finance-boot-camp/chidubem-umeh/f1225098-a47f-4058-aa18-20df860243f8" target="_blank" rel="noopener noreferrer">
-          <div class="project-header">
-            <span class="project-name">Certificate of Completion: Quant Finance Boot Camp</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <p class="project-desc">Erdős Institute</p>
-          <div class="project-footer">
-            <span class="lang-dot lang-cert"></span>
-            <span class="lang-name">Certification</span>
-            <span class="project-updated">Nov 2025</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://verify.skilljar.com/c/qv3wudb37zt5" target="_blank" rel="noopener noreferrer">
-          <div class="project-header">
-            <span class="project-name">Certificate of Completion: AI Fluency: Framework &amp; Foundations</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <p class="project-desc">Anthropic &middot; Credential ID: qv3wudb37zt5</p>
-          <div class="project-footer">
-            <span class="lang-dot lang-cert"></span>
-            <span class="lang-name">Certification</span>
-            <span class="project-updated">Jul 2026</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://verify.skilljar.com/c/jv83dzfahsut" target="_blank" rel="noopener noreferrer">
-          <div class="project-header">
-            <span class="project-name">Certificate of Completion: AI Fluency: AI Capabilities and Limitations</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <p class="project-desc">Anthropic &middot; Credential ID: jv83dzfahsut</p>
-          <div class="project-footer">
-            <span class="lang-dot lang-cert"></span>
-            <span class="lang-name">Certification</span>
-            <span class="project-updated">Jul 2026</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://verify.skilljar.com/c/8kbwcosbn3qj" target="_blank" rel="noopener noreferrer">
-          <div class="project-header">
-            <span class="project-name">Certificate of Completion: Claude 101</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <p class="project-desc">Anthropic &middot; Credential ID: 8kbwcosbn3qj</p>
-          <div class="project-footer">
-            <span class="lang-dot lang-cert"></span>
-            <span class="lang-name">Certification</span>
-            <span class="project-updated">Jul 2026</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://verify.skilljar.com/c/yj7kan3cm532" target="_blank" rel="noopener noreferrer">
-          <div class="project-header">
-            <span class="project-name">Certificate of Completion: Claude Code 101</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <p class="project-desc">Anthropic &middot; Credential ID: yj7kan3cm532</p>
-          <div class="project-footer">
-            <span class="lang-dot lang-cert"></span>
-            <span class="lang-name">Certification</span>
-            <span class="project-updated">Jul 2026</span>
-          </div>
-        </a>
-
-        <div class="project-card">
-          <div class="project-header">
-            <span class="project-name">Guest Reader</span>
-          </div>
-          <p class="project-desc">
-            National Head Start Association &middot; Southwood Head Start. Support early childhood education
-            through bilingual literacy programming and community engagement, leading regular reading sessions
-            in English and Spanish with preschool-age children.
+    <!-- ── SPLIT TANK (3 panels: trip, car, split) ─────── -->
+    <section class="section" id="splittank" aria-labelledby="stTitle">
+      <div class="container">
+        <h2 class="gloss" id="stTitle"><span class="gloss-ig">Split&nbsp;Tank</span></h2>
+        <div class="st-intro">
+          <p class="lede">A web app for splitting gas costs on road trips and carpools. It pulls daily gas prices from AAA, real MPG from FuelEconomy.gov, and hands passengers a payment link with the exact amount filled in.</p>
+          <p class="st-actions">
+            <a href="https://splittank.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open splittank.com</a>
+            <a href="https://github.com/Chidubem5/splittank" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View the Code</a>
           </p>
-          <button class="pub-toggle" onclick="togglePubDesc(this)" aria-expanded="false">
-            <span class="pub-btn-text">Show description</span> <span class="pub-arrow">▾</span>
-          </button>
-          <div class="pub-desc">
-            <div class="pub-desc-inner">
-              <p>
-                Collaborate with kitchen staff on meal preparation and nutrition education. Design and
-                implement garden improvements that create outdoor learning spaces for environmental education
-                and hands-on skill development.
-              </p>
-              <p>
-                Received a third <strong>Certificate of Appreciation</strong> from Southwood Head Start for
-                sustained bilingual literacy programming, community garden development, and meal preparation
-                support &mdash; recognition of consistent, direct engagement with underserved families and
-                children.
-              </p>
+        </div>
+        <ol class="st-panels">
+          <li class="st-panel">
+            <div class="st-cap"><span class="st-num">1</span><h3>Enter the trip</h3><p>Type where you’re starting and going. It finds the miles and the local gas price.</p></div>
+            <img class="st-shot st-shot-dark" src="images/splittank/st-trip-dark-640.webp" srcset="images/splittank/st-trip-dark-640.webp 640w, images/splittank/st-trip-dark.webp 900w" sizes="(max-width: 640px) 80vw, 360px" alt="Split Tank trip details: University of Central Florida to Magic Kingdom, 39.1 miles, gas at 3.30 dollars a gallon" width="900" height="1265" loading="lazy" decoding="async" />
+            <img class="st-shot st-shot-light" src="images/splittank/st-trip-light-640.webp" srcset="images/splittank/st-trip-light-640.webp 640w, images/splittank/st-trip-light.webp 900w" sizes="(max-width: 640px) 80vw, 360px" alt="Split Tank trip details: University of Central Florida to Magic Kingdom, 39.1 miles, gas at 3.30 dollars a gallon" width="900" height="1265" loading="lazy" decoding="async" />
+          </li>
+          <li class="st-panel">
+            <div class="st-cap"><span class="st-num">2</span><h3>Add the car</h3><p>Look up its real MPG by year, make and model, or type it in. Tolls are estimated from the route.</p></div>
+            <img class="st-shot st-shot-dark" src="images/splittank/st-car-dark-640.webp" srcset="images/splittank/st-car-dark-640.webp 640w, images/splittank/st-car-dark.webp 900w" sizes="(max-width: 640px) 80vw, 360px" alt="Split Tank car section with 21 MPG entered, and tolls estimated at 2.36 dollars" width="900" height="924" loading="lazy" decoding="async" />
+            <img class="st-shot st-shot-light" src="images/splittank/st-car-light-640.webp" srcset="images/splittank/st-car-light-640.webp 640w, images/splittank/st-car-light.webp 900w" sizes="(max-width: 640px) 80vw, 360px" alt="Split Tank car section with 21 MPG entered, and tolls estimated at 2.36 dollars" width="900" height="924" loading="lazy" decoding="async" />
+          </li>
+          <li class="st-panel">
+            <div class="st-cap"><span class="st-num">3</span><h3>Split and pay</h3><p>Everyone sees their share, and the driver sends a pay link for Venmo, Cash App or Zelle.</p></div>
+            <img class="st-shot st-shot-dark" src="images/splittank/st-total-dark-640.webp" srcset="images/splittank/st-total-dark-640.webp 640w, images/splittank/st-total-dark.webp 900w" sizes="(max-width: 640px) 80vw, 360px" alt="Split Tank total: split evenly, each passenger owes 4 dollars 25" width="900" height="1484" loading="lazy" decoding="async" />
+            <img class="st-shot st-shot-light" src="images/splittank/st-total-light-640.webp" srcset="images/splittank/st-total-light-640.webp 640w, images/splittank/st-total-light.webp 900w" sizes="(max-width: 640px) 80vw, 360px" alt="Split Tank total: split evenly, each passenger owes 4 dollars 25" width="900" height="1484" loading="lazy" decoding="async" />
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS ──────────────────────────────────────────────── -->
+    <section class="section section-alt" id="projects" aria-labelledby="projTitle">
+      <div class="container">
+        <h2 class="gloss" id="projTitle"><span class="gloss-ig">Projects</span></h2>
+        <p class="section-sub">The code for these is on <a href="https://github.com/Chidubem5" target="_blank" rel="noopener noreferrer" class="link">GitHub</a>. Dates show the last update.</p>
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-repo="splittank">
+            <h3 class="project-header"><a class="project-name" href="https://splittank.com" target="_blank" rel="noopener noreferrer">Split&nbsp;Tank</a><span class="project-live-badge">Live</span><span class="project-arrow" aria-hidden="true">↗</span></h3>
+            <p class="project-desc">Web app for splitting gas costs on road trips and carpools. Pulls daily gas prices from AAA, looks up real MPG via FuelEconomy.gov, and generates Venmo / Cash App / Zelle payment links with the exact amount pre-filled.</p>
+            <div class="project-footer">
+              <span class="lang-dot lang-react" aria-hidden="true"></span>
+              <span class="lang-name">React</span>
+              <a class="project-github-link" href="https://github.com/Chidubem5/splittank" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Split&nbsp;Tank</span> <span aria-hidden="true">↗</span></a>
+              <span class="project-updated">Jun 2026</span>
             </div>
-          </div>
-          <div class="project-footer">
-            <span class="lang-dot lang-volunteer"></span>
-            <span class="lang-name">Volunteering</span>
-            <span class="project-updated">Jan 2024 &ndash; May 2026</span>
-          </div>
+          </article>
+          <article class="project-card" data-repo="Gun_Violence">
+            <h3 class="project-header"><a class="project-name" href="https://chidubem5.github.io/Gun_Violence/" target="_blank" rel="noopener noreferrer">Gun Violence Data Explorer</a><span class="project-live-badge">Live</span><span class="project-arrow" aria-hidden="true">↗</span></h3>
+            <p class="project-desc">Data exploration challenging common narratives around gun violence in the US: examining victim demographics adjusted for population proportionality.</p>
+            <div class="project-footer">
+              <span class="lang-dot lang-html" aria-hidden="true"></span>
+              <span class="lang-name">HTML</span>
+              <a class="project-github-link" href="https://github.com/Chidubem5/Gun_Violence" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Gun Violence Data Explorer</span> <span aria-hidden="true">↗</span></a>
+              <span class="project-updated">Apr 2026</span>
+            </div>
+          </article>
+          <article class="project-card" data-repo="Erdos_Africa">
+            <h3 class="project-header"><a class="project-name" href="https://www.erdosinstitute.org/certificates/fall-2025/quant-finance-boot-camp/chidubem-umeh/f1225098-a47f-4058-aa18-20df860243f8" target="_blank" rel="noopener noreferrer">Africa Volatility Study</a><span class="project-arrow" aria-hidden="true">↗</span></h3>
+            <p class="project-desc">Used Python to analyze realized vs. implied volatility of the VanEck Africa index fund. Findings presented as an academic paper and slideshow through the Erdős Institute.</p>
+            <div class="project-footer">
+              <span class="lang-dot lang-jupyter" aria-hidden="true"></span>
+              <span class="lang-name">Jupyter Notebook</span>
+              <a class="project-github-link" href="https://github.com/Chidubem5/Erdos_Africa" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Africa Volatility Study</span> <span aria-hidden="true">↗</span></a>
+              <span class="project-updated">May 2026</span>
+            </div>
+          </article>
+          <article class="project-card" data-repo="QC">
+            <h3 class="project-header"><a class="project-name" href="https://github.com/Chidubem5/QC" target="_blank" rel="noopener noreferrer">Quantum Computing Experiments</a><span class="project-arrow" aria-hidden="true">↗</span></h3>
+            <p class="project-desc">Demonstrating quantum computing concepts and experiments.</p>
+            <div class="project-footer">
+              <span class="lang-dot lang-python" aria-hidden="true"></span>
+              <span class="lang-name">Python</span>
+              
+              <span class="project-updated">Apr 2026</span>
+            </div>
+          </article>
+          <article class="project-card" data-repo="Latex">
+            <h3 class="project-header"><a class="project-name" href="https://github.com/Chidubem5/Latex" target="_blank" rel="noopener noreferrer">Academic Writing in LaTeX</a><span class="project-arrow" aria-hidden="true">↗</span></h3>
+            <p class="project-desc">Collection of academic writing: undergraduate senior thesis, graduate computational physics papers, and other coursework typeset in LaTeX.</p>
+            <div class="project-footer">
+              <span class="lang-dot lang-latex" aria-hidden="true"></span>
+              <span class="lang-name">LaTeX</span>
+              
+              <span class="project-updated">Apr 2026</span>
+            </div>
+          </article>
+          <article class="project-card" data-repo="batesastronomythesis2022">
+            <h3 class="project-header"><a class="project-name" href="https://github.com/Chidubem5/batesastronomythesis2022" target="_blank" rel="noopener noreferrer">Senior Thesis: Galaxy Outflows</a><span class="project-arrow" aria-hidden="true">↗</span></h3>
+            <p class="project-desc">Python analysis of MaNGA IFU spectroscopy data exploring the relationship between stellar mass, star formation rate, and gas outflow velocity across a large galaxy sample. Figures published in senior thesis (Spring 2022).</p>
+            <div class="project-footer">
+              <span class="lang-dot lang-jupyter" aria-hidden="true"></span>
+              <span class="lang-name">Jupyter Notebook</span>
+              
+              <span class="project-updated">May 2026</span>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- Clickable bar that expands/collapses moreAboutWrapper below via
-       toggleMoreAbout() in script.js. -->
-  <div class="more-about-toggle" id="more-about-me" onclick="toggleMoreAbout()" role="button" tabindex="0" aria-expanded="false" aria-controls="moreAboutWrapper">
-    <div class="container">
-      <div class="more-about-toggle-inner">
-        <div class="more-about-toggle-text">
-          <h2 class="more-about-heading">More About Me</h2>
-          <p class="more-about-sub">Anime &amp; Manga &middot; Comedians &middot; Travel &middot; Books &middot; Pictures Through the Years</p>
+    <!-- ── CERTIFICATES & VOLUNTEERING ───────────────────────────── -->
+    <section class="section" id="volunteering" aria-labelledby="volTitle">
+      <div class="container split">
+        <div>
+          <h2 class="gloss" id="volTitle"><span class="gloss-ig">Certificates &amp; volunteering</span></h2>
+          <ul class="rows">
+            <li class="row">
+              <a class="row-title link" href="https://www.erdosinstitute.org/certificates/fall-2025/quant-finance-boot-camp/chidubem-umeh/f1225098-a47f-4058-aa18-20df860243f8" target="_blank" rel="noopener noreferrer">Quant Finance Boot Camp</a>
+              <p class="row-meta">Erdős Institute, Nov 2025</p>
+            </li>
+            <li class="row">
+              <h3 class="row-title">Guest reader, Southwood Head Start</h3>
+              <p class="row-meta">National Head Start Association, Jan 2024 to May 2026</p>
+              <p class="row-desc">Support early childhood education through bilingual literacy programming and community engagement, leading regular reading sessions in English and Spanish with preschool-age children.</p>
+              <button class="pub-toggle" type="button" aria-expanded="false">
+                <span class="pub-btn-text">Show Description</span> <span class="pub-arrow" aria-hidden="true">▾</span>
+              </button>
+              <div class="pub-desc">
+                <div class="pub-desc-inner">
+                  <div>
+                    <p>Collaborate with kitchen staff on meal preparation and nutrition education. Design and implement garden improvements that create outdoor learning spaces for environmental education and hands-on skill development.</p>
+                    <p>Received a third <strong>Certificate of Appreciation</strong> from Southwood Head Start for sustained bilingual literacy programming, community garden development, and meal preparation support: recognition of consistent, direct engagement with underserved families and children.</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
         </div>
-        <svg class="more-about-chevron" id="moreAboutChevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><polyline points="6 9 12 15 18 9"/></svg>
+        <!-- Assumed to be Head Start (preschool class, certificate in hand); Chidu to confirm. -->
+        <figure class="vol-photo">
+          <img width="1600" height="1200" src="images/travel/IMG_3629-1280.webp" srcset="images/travel/IMG_3629-640.webp 640w, images/travel/IMG_3629-1280.webp 1280w, images/travel/IMG_3629.webp 1600w" sizes="(max-width: 860px) 90vw, 470px" alt="Chidubem holding a certificate with a preschool class in their classroom" loading="lazy" decoding="async" />
+        </figure>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Collapsed by default (grid-template-rows: 0fr in CSS). aria-hidden
-       tells screen readers to ignore this section when collapsed, and
-       inert backs that up by removing the whole subtree — anime cards,
-       comedian links, gallery, etc. — from the tab order too, otherwise a
-       keyboard user could still Tab into content that's invisible and
-       marked aria-hidden. JS clears both when opened. -->
-  <div class="more-about-wrapper" id="moreAboutWrapper" aria-hidden="true" inert>
-    <div class="more-about-inner">
+    <section class="chapter" id="chapter-play" aria-labelledby="ch-play">
+      <div class="container chapter-inner">
+        <p class="chapter-num" aria-hidden="true">03</p>
+        <h2 class="chapter-title" id="ch-play">Play</h2>
+        <p class="chapter-line">Everything else I love.</p>
+        <ul class="chapter-links"><li><a href="#sports">Sports</a></li><li><a href="#anime">Anime</a></li><li><a href="#comedians">Comedians</a></li><li><a href="#photos">Pictures</a></li><li><a href="#travel">Travel</a></li><li><a href="#books">Books</a></li><li><a href="#quotes">Quotes</a></li></ul>
+      </div>
+    </section>
 
-  <section id="anime" class="section">
-    <div class="container">
-      <h2 class="section-title">Anime &amp; Manga</h2>
-      <p class="section-sub">My top 10 — ranked</p>
-      <div class="anime-list">
+    <!-- ── SPORTS ────────────────────────────────────────────────── -->
+    <section class="section section-alt" id="sports" aria-labelledby="sportsTitle">
+      <div class="container split">
+        <div class="prose">
+          <h2 class="gloss" id="sportsTitle"><span class="gloss-ig" lang="ig" translate="no">Egwuregwu</span> <span class="gloss-en">sports</span></h2>
+          <h3 class="sub-heading">Running, lifting and basketball</h3>
+          <p>
+            These days I run with the <span translate="no">Grit Gro Run Club</span> in Orlando, lift, and play basketball.
+          </p>
+          <!-- Basketball: add photos of Chidu playing, his team(s) and ranked players here once he sends them. -->
+          <h3 class="sub-heading">Football and track at Bates</h3>
+          <p>
+            I competed as a collegiate athlete at Bates, playing football as a Defensive End
+            and Outside Linebacker and running track in sprints, high jump, long jump, and shot put.
+          </p>
+        </div>
+        <figure class="sports-photo">
+          <img width="1170" height="1454" src="images/sports/running-orlando-640.webp" srcset="images/sports/running-orlando-640.webp 640w, images/sports/running-orlando.webp 1170w" sizes="(max-width: 860px) 90vw, 470px" alt="Chidubem smiling and throwing up peace signs mid-run in a Bates Track &amp; Field shirt, on a sidewalk under Spanish moss" loading="lazy" decoding="async" />
+          <figcaption>Running with <span translate="no">Grit Gro Run Club</span> in Orlando, Florida.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── ANIME & MANGA ─────────────────────────────────────────── -->
+    <section class="section" id="anime" aria-labelledby="animeTitle">
+      <div class="container">
+        <h2 class="gloss" id="animeTitle"><span class="gloss-ig" lang="ig" translate="no">Ihe nkiri</span> <span class="gloss-en">anime &amp; manga</span></h2>
+        <p class="section-sub">My top 10, ranked.</p>
+        <div class="anime-list">
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/One_Piece" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/one-piece.webp" alt="One Piece poster" loading="lazy" />
+          <img width="385" height="600" class="anime-poster" src="images/anime/one-piece.webp" alt="One Piece poster" loading="lazy" />
           <span class="anime-rank">01</span>
           <div class="anime-info">
             <span class="anime-title">One Piece</span>
             <span class="anime-tags"><span class="anime-tag">Adventure</span><span class="anime-tag">Action</span><span class="anime-tag">Fantasy</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/fma-brotherhood.webp" alt="Fullmetal Alchemist: Brotherhood poster" loading="lazy" />
+          <img width="420" height="600" class="anime-poster" src="images/anime/fma-brotherhood.webp" alt="Fullmetal Alchemist: Brotherhood poster" loading="lazy" />
           <span class="anime-rank">02</span>
           <div class="anime-info">
             <span class="anime-title">Fullmetal Alchemist: Brotherhood</span>
             <span class="anime-tags"><span class="anime-tag">Action</span><span class="anime-tag">Drama</span><span class="anime-tag">Fantasy</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Berserk_(manga)" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/berserk.webp" alt="Berserk poster" loading="lazy" />
+          <img width="422" height="600" class="anime-poster" src="images/anime/berserk.webp" alt="Berserk poster" loading="lazy" />
           <span class="anime-rank">03</span>
           <div class="anime-info">
             <span class="anime-title">Berserk</span>
             <span class="anime-tags"><span class="anime-tag">Dark Fantasy</span><span class="anime-tag">Action</span><span class="anime-tag">Manga</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/hunter-x-hunter.webp" alt="Hunter x Hunter poster" loading="lazy" />
+          <img width="350" height="525" class="anime-poster" src="images/anime/hunter-x-hunter.webp" alt="Hunter x Hunter poster" loading="lazy" />
           <span class="anime-rank">04</span>
           <div class="anime-info">
             <span class="anime-title">Hunter × Hunter</span>
             <span class="anime-tags"><span class="anime-tag">Adventure</span><span class="anime-tag">Action</span><span class="anime-tag">Fantasy</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Made_in_Abyss" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/made-in-abyss.webp" alt="Made in Abyss poster" loading="lazy" />
+          <img width="419" height="600" class="anime-poster" src="images/anime/made-in-abyss.webp" alt="Made in Abyss poster" loading="lazy" />
           <span class="anime-rank">05</span>
           <div class="anime-info">
             <span class="anime-title">Made in Abyss</span>
             <span class="anime-tags"><span class="anime-tag">Adventure</span><span class="anime-tag">Dark Fantasy</span><span class="anime-tag">Sci-Fi</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Vinland_Saga_(manga)" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/vinland-saga.webp" alt="Vinland Saga poster" loading="lazy" />
+          <img width="425" height="600" class="anime-poster" src="images/anime/vinland-saga.webp" alt="Vinland Saga poster" loading="lazy" />
           <span class="anime-rank">06</span>
           <div class="anime-info">
             <span class="anime-title">Vinland Saga</span>
             <span class="anime-tags"><span class="anime-tag">Historical</span><span class="anime-tag">Action</span><span class="anime-tag">Drama</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Naruto" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/naruto.webp" alt="Naruto poster" loading="lazy" />
+          <img width="437" height="600" class="anime-poster" src="images/anime/naruto.webp" alt="Naruto poster" loading="lazy" />
           <span class="anime-rank">07</span>
           <div class="anime-info">
             <span class="anime-title">Naruto</span>
             <span class="anime-tags"><span class="anime-tag">Action</span><span class="anime-tag">Adventure</span><span class="anime-tag">Martial Arts</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Bleach_(manga)" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/bleach.webp" alt="Bleach poster" loading="lazy" />
+          <img width="400" height="600" class="anime-poster" src="images/anime/bleach.webp" alt="Bleach poster" loading="lazy" />
           <span class="anime-rank">08</span>
           <div class="anime-info">
             <span class="anime-title">Bleach</span>
             <span class="anime-tags"><span class="anime-tag">Action</span><span class="anime-tag">Supernatural</span><span class="anime-tag">Adventure</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Attack_on_Titan" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/attack-on-titan.webp" alt="Attack on Titan poster" loading="lazy" />
+          <img width="386" height="600" class="anime-poster" src="images/anime/attack-on-titan.webp" alt="Attack on Titan poster" loading="lazy" />
           <span class="anime-rank">09</span>
           <div class="anime-info">
             <span class="anime-title">Attack on Titan</span>
             <span class="anime-tags"><span class="anime-tag">Dark Fantasy</span><span class="anime-tag">Action</span><span class="anime-tag">Drama</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
         <a class="anime-card" href="https://en.wikipedia.org/wiki/Code_Geass" target="_blank" rel="noopener noreferrer">
-          <img class="anime-poster" src="images/anime/code-geass.webp" alt="Code Geass poster" loading="lazy" />
+          <img width="428" height="600" class="anime-poster" src="images/anime/code-geass.webp" alt="Code Geass poster" loading="lazy" />
           <span class="anime-rank">10</span>
           <div class="anime-info">
             <span class="anime-title">Code Geass</span>
             <span class="anime-tags"><span class="anime-tag">Mecha</span><span class="anime-tag">Sci-Fi</span><span class="anime-tag">Drama</span></span>
           </div>
-          <span class="anime-wiki">Wikipedia ↗</span>
+          <span class="anime-wiki">Wikipedia <span aria-hidden="true">↗</span></span>
         </a>
 
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── COMEDIANS ─────────────────────────────────────────────────
-       Two ranked lists rendered as clickable link cards. -->
-  <section id="comedians" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Comedians</h2>
+    <!-- ── COMEDIANS ─────────────────────────────────────────────── -->
+    <section class="section section-alt" id="comedians" aria-labelledby="comedyTitle">
+      <div class="container">
+        <h2 class="gloss" id="comedyTitle"><span class="gloss-ig" lang="ig" translate="no">Ọchị</span> <span class="gloss-en">comedians</span></h2>
+        <div class="comedy-cols">
+          <div>
+            <h3 class="sub-heading">Most influential in comedy history</h3>
+            <p class="section-sub">Ranked by total contribution to comedy.</p>
+            <div class="comedian-list">
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/George_Carlin" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">01</span><span class="comedian-name">George Carlin</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Richard_Pryor" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">02</span><span class="comedian-name">Richard Pryor</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Eddie_Murphy" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">03</span><span class="comedian-name">Eddie Murphy</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bill_Cosby" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">04</span><span class="comedian-name">Bill Cosby</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Dick_Gregory" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">05</span><span class="comedian-name">Dick Gregory</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Redd_Foxx" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">06</span><span class="comedian-name">Redd Foxx</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Dave_Chappelle" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">07</span><span class="comedian-name">Dave Chappelle</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Keenen_Ivory_Wayans" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">08</span><span class="comedian-name">Keenen Ivory Wayans</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Shawn_Wayans" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">09</span><span class="comedian-name">Shawn Wayans</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Marlon_Wayans" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">10</span><span class="comedian-name">Marlon Wayans</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Rodney_Dangerfield" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">11</span><span class="comedian-name">Rodney Dangerfield</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Kevin_Hart" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">12</span><span class="comedian-name">Kevin Hart</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Chris_Rock" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">13</span><span class="comedian-name">Chris Rock</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Martin_Lawrence" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">14</span><span class="comedian-name">Martin Lawrence</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Katt_Williams" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">15</span><span class="comedian-name">Katt Williams</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bernie_Mac" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">16</span><span class="comedian-name">Bernie Mac</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Cedric_the_Entertainer" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">17</span><span class="comedian-name">Cedric the Entertainer</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/D.L._Hughley" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">18</span><span class="comedian-name">D.L. Hughley</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Steve_Harvey" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">19</span><span class="comedian-name">Steve Harvey</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Mo%27Nique" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">20</span><span class="comedian-name">Mo’Nique</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Donnell_Rawlings" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">21</span><span class="comedian-name">Donnell Rawlings</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Paul_Mooney" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">22</span><span class="comedian-name">Paul Mooney</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Eddie_Griffin" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">23</span><span class="comedian-name">Eddie Griffin</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/George_Lopez" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">24</span><span class="comedian-name">George Lopez</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bill_Burr" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">25</span><span class="comedian-name">Bill Burr</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Mike_Epps" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">26</span><span class="comedian-name">Mike Epps</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/RDC_World" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">27</span><span class="comedian-name">RDC World</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bruce_Bruce" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">28</span><span class="comedian-name">Bruce Bruce</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Patrice_O%27Neal" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">29</span><span class="comedian-name">Patrice O’Neal</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Joey_Diaz" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">30</span><span class="comedian-name">Joey Diaz</span></a>
+            </div>
+          </div>
+          <div>
+            <h3 class="sub-heading">Favorites alive today</h3>
+            <div class="comedian-list">
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Ali_Siddiq" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">01</span><span class="comedian-name">Ali Siddiq</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Josh_Johnson_(comedian)" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">02</span><span class="comedian-name">Josh Johnson</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Dave_Chappelle" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">03</span><span class="comedian-name">Dave Chappelle</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bruce_Bruce" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">04</span><span class="comedian-name">Bruce Bruce</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Kam_Patterson" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">05</span><span class="comedian-name">Kam Patterson</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Matt_Rife" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">06</span><span class="comedian-name">Matt Rife</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Gary_Owen_(comedian)" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">07</span><span class="comedian-name">Gary Owen</span></a>
+        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Akaash_Singh" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">08</span><span class="comedian-name">Akaash Singh</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <h3 class="sub-heading">Most Influential in Comedy History — ranked by total contribution to comedy</h3>
-      <div class="comedian-list">
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/George_Carlin" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">01</span><span class="comedian-name">George Carlin</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Richard_Pryor" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">02</span><span class="comedian-name">Richard Pryor</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Eddie_Murphy" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">03</span><span class="comedian-name">Eddie Murphy</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bill_Cosby" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">04</span><span class="comedian-name">Bill Cosby</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Dick_Gregory" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">05</span><span class="comedian-name">Dick Gregory</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Redd_Foxx" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">06</span><span class="comedian-name">Redd Foxx</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Dave_Chappelle" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">07</span><span class="comedian-name">Dave Chappelle</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Keenen_Ivory_Wayans" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">08</span><span class="comedian-name">Keenen Ivory Wayans</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Shawn_Wayans" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">09</span><span class="comedian-name">Shawn Wayans</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Marlon_Wayans" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">10</span><span class="comedian-name">Marlon Wayans</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Rodney_Dangerfield" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">11</span><span class="comedian-name">Rodney Dangerfield</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Kevin_Hart" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">12</span><span class="comedian-name">Kevin Hart</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Chris_Rock" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">13</span><span class="comedian-name">Chris Rock</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Martin_Lawrence" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">14</span><span class="comedian-name">Martin Lawrence</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Katt_Williams" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">15</span><span class="comedian-name">Katt Williams</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bernie_Mac" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">16</span><span class="comedian-name">Bernie Mac</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Cedric_the_Entertainer" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">17</span><span class="comedian-name">Cedric the Entertainer</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/D.L._Hughley" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">18</span><span class="comedian-name">D.L. Hughley</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Steve_Harvey" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">19</span><span class="comedian-name">Steve Harvey</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Mo%27Nique" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">20</span><span class="comedian-name">Mo'Nique</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Donnell_Rawlings" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">21</span><span class="comedian-name">Donnell Rawlings</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Paul_Mooney" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">22</span><span class="comedian-name">Paul Mooney</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Eddie_Griffin" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">23</span><span class="comedian-name">Eddie Griffin</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/George_Lopez" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">24</span><span class="comedian-name">George Lopez</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bill_Burr" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">25</span><span class="comedian-name">Bill Burr</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Mike_Epps" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">26</span><span class="comedian-name">Mike Epps</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/RDC_World" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">27</span><span class="comedian-name">RDC World</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bruce_Bruce" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">28</span><span class="comedian-name">Bruce Bruce</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Patrice_O%27Neal" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">29</span><span class="comedian-name">Patrice O'Neal</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Joey_Diaz" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">30</span><span class="comedian-name">Joey Diaz</span><span class="comedian-wiki">Wikipedia ↗</span></a>
+    <!-- ── PICTURES (lightbox: initModelingLightbox in script.js) ── -->
+    <section class="section stage" id="photos" aria-labelledby="photosTitle">
+      <div class="container">
+        <h2 class="gloss" id="photosTitle"><span class="gloss-ig" lang="ig" translate="no">Foto</span> <span class="gloss-en">pictures through the years</span></h2>
+        <p class="section-sub">In front of the lens. The full set is in my <a href="/modeling/" class="link">modeling portfolio</a>.</p>
+      <div class="model-featured">
+        <button type="button" class="model-ph model-ph-featured" aria-label="Open photo: Blue and orange dramatic lighting">
+          <img width="1070" height="689" src="images/modeling/modeling-4-640.webp" srcset="images/modeling/modeling-4-640.webp 640w, images/modeling/modeling-4.webp 1070w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/modeling/modeling-4.webp" alt="Blue and orange dramatic lighting" loading="lazy" decoding="async" />
+        </button>
       </div>
 
-      <h3 class="sub-heading sub-heading-mt">Favorites Alive Today</h3>
-      <div class="comedian-list">
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Ali_Siddiq" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">01</span><span class="comedian-name">Ali Siddiq</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Josh_Johnson_(comedian)" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">02</span><span class="comedian-name">Josh Johnson</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Dave_Chappelle" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">03</span><span class="comedian-name">Dave Chappelle</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Bruce_Bruce" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">04</span><span class="comedian-name">Bruce Bruce</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Kam_Patterson" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">05</span><span class="comedian-name">Kam Patterson</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Matt_Rife" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">06</span><span class="comedian-name">Matt Rife</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Gary_Owen_(comedian)" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">07</span><span class="comedian-name">Gary Owen</span><span class="comedian-wiki">Wikipedia ↗</span></a>
-        <a class="comedian-card" href="https://en.wikipedia.org/wiki/Akaash_Singh" target="_blank" rel="noopener noreferrer"><span class="comedian-rank">08</span><span class="comedian-name">Akaash Singh</span><span class="comedian-wiki">Wikipedia ↗</span></a>
+      <div class="model-grid" id="modelGrid">
+        <button type="button" class="model-ph" aria-label="Open photo: Chidubem in a red crochet hat and a red and white bead necklace">
+          <img width="1201" height="1800" src="images/modeling-portfolio/beads-crochet-hat-640.webp" srcset="images/modeling-portfolio/beads-crochet-hat-640.webp 640w, images/modeling-portfolio/beads-crochet-hat.webp 1201w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling-portfolio/beads-crochet-hat.webp" alt="Chidubem in a red crochet hat and a red and white bead necklace" loading="lazy" decoding="async" style="object-position: center 22%;" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Chidubem from behind in a red patterned wrapper, holding a hand fan that reads Aka Ekpuchi Onwa">
+          <img width="1083" height="1800" src="images/modeling-portfolio/fan-aka-ekpuchi-onwa-640.webp" srcset="images/modeling-portfolio/fan-aka-ekpuchi-onwa-640.webp 640w, images/modeling-portfolio/fan-aka-ekpuchi-onwa.webp 1083w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling-portfolio/fan-aka-ekpuchi-onwa.webp" alt="Chidubem from behind in a red patterned wrapper, holding a hand fan that reads Aka Ekpuchi Onwa" loading="lazy" decoding="async" style="object-position: center 30%;" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Chidubem laughing in a black costume in Times Square at night">
+          <img width="1200" height="1800" src="images/modeling-portfolio/times-square-night-640.webp" srcset="images/modeling-portfolio/times-square-night-640.webp 640w, images/modeling-portfolio/times-square-night.webp 1200w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling-portfolio/times-square-night.webp" alt="Chidubem laughing in a black costume in Times Square at night" loading="lazy" decoding="async" style="object-position: center 45%;" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Chidubem laughing in a brown sweater and cap on a white Adirondack chair">
+          <img width="1200" height="1800" src="images/modeling-portfolio/adirondack-laugh-640.webp" srcset="images/modeling-portfolio/adirondack-laugh-640.webp 640w, images/modeling-portfolio/adirondack-laugh.webp 1200w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling-portfolio/adirondack-laugh.webp" alt="Chidubem laughing in a brown sweater and cap on a white Adirondack chair" loading="lazy" decoding="async" style="object-position: center 30%;" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Traditional attire on stage">
+          <img width="1153" height="2048" src="images/modeling/modeling-1-640.webp" srcset="images/modeling/modeling-1-640.webp 640w, images/modeling/modeling-1.webp 1153w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling/modeling-1.webp" alt="Traditional attire on stage" loading="lazy" decoding="async" style="object-position: center 28%;" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Rewrite Romance editorial">
+          <img width="1170" height="1481" src="images/modeling/modeling-2-640.webp" srcset="images/modeling/modeling-2-640.webp 640w, images/modeling/modeling-2.webp 1170w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling/modeling-2.webp" alt="Rewrite Romance editorial" loading="lazy" decoding="async" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Chika & Mayowa wedding">
+          <img width="1600" height="1076" src="images/modeling/modeling-3-1280.webp" srcset="images/modeling/modeling-3-640.webp 640w, images/modeling/modeling-3-1280.webp 1280w, images/modeling/modeling-3.webp 1600w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling/modeling-3.webp" alt="Chika & Mayowa wedding" loading="lazy" decoding="async" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Modeling photo 5">
+          <img width="2400" height="3000" src="images/modeling/modeling-5-1280.webp" srcset="images/modeling/modeling-5-640.webp 640w, images/modeling/modeling-5-1280.webp 1280w, images/modeling/modeling-5.webp 2400w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling/modeling-5.webp" alt="Modeling photo 5" loading="lazy" decoding="async" />
+        </button>
+        <!-- %20 in the filename = a URL-encoded space. Browsers require spaces
+             in URLs to be written as %20. -->
+        <button type="button" class="model-ph" aria-label="Open photo: Magazine cover">
+          <img width="1067" height="1600" src="images/modeling/Magazine%20cover%201%20-557-640.webp" srcset="images/modeling/Magazine%20cover%201%20-557-640.webp 640w, images/modeling/Magazine%20cover%201%20-557.webp 1067w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling/Magazine%20cover%201%20-557.webp" alt="Magazine cover" loading="lazy" decoding="async" style="object-position: center 10%;" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Photo">
+          <img width="1160" height="773" src="images/modeling/modeling-6-640.webp" srcset="images/modeling/modeling-6-640.webp 640w, images/modeling/modeling-6.webp 1160w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling/modeling-6.webp" alt="Photo" loading="lazy" decoding="async" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Photo">
+          <img width="2400" height="3600" src="images/modeling/modeling-7-1280.webp" srcset="images/modeling/modeling-7-640.webp 640w, images/modeling/modeling-7-1280.webp 1280w, images/modeling/modeling-7.webp 2400w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling/modeling-7.webp" alt="Photo" loading="lazy" decoding="async" />
+        </button>
+        <button type="button" class="model-ph" aria-label="Open photo: Photo">
+          <img width="1080" height="1920" src="images/modeling/modeling-8-640.webp" srcset="images/modeling/modeling-8-640.webp 640w, images/modeling/modeling-8.webp 1080w" sizes="(max-width: 860px) 50vw, 290px" data-full="images/modeling/modeling-8.webp" alt="Photo" loading="lazy" decoding="async" />
+        </button>
       </div>
 
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- ── TRAVEL ────────────────────────────────────────────────────
-       Photo slideshow with arrow navigation. The JS function shiftSlide()
-       is called by the arrow buttons via onclick attributes. -->
-  <section id="travel" class="section">
-    <div class="container">
-      <h2 class="section-title">Travel</h2>
-      <p class="section-sub">Exploring the world, one country at a time</p>
-
-      <h3 class="sub-heading travel-sub">International</h3>
-      <div class="slideshow-wrapper">
-        <button class="slide-arrow left"  onclick="shiftSlide('intl', -1)" aria-label="Previous photo">&#8249;</button>
-
-        <!-- Only the slide with class "active" is displayed; CSS hides the rest. -->
-        <div class="slides-track" id="intl-track">
+    <!-- ── TRAVEL slideshow ──────────────────────────────────────── -->
+    <section class="section section-alt" id="travel" aria-labelledby="travelTitle">
+      <div class="container">
+        <h2 class="gloss" id="travelTitle"><span class="gloss-ig" lang="ig" translate="no">Njem</span> <span class="gloss-en">travel</span></h2>
+        <p class="section-sub">Exploring the world, one country at a time. Tap a photo to see it larger.</p>
+        <div class="slideshow-wrapper" role="region" aria-roledescription="carousel" aria-label="Travel photos">
+          <button class="slide-arrow left" type="button" data-dir="-1" aria-label="Previous photo">&#8249;</button>
+          <div class="slides-track" id="intl-track">
 
           <div class="slide active">
             <div class="slide-img-wrap">
-              <img src="images/travel/dr-1.webp" alt="Dominican Republic sunset path" class="slide-img" loading="lazy" decoding="async" />
+              <img width="2305" height="3465" src="images/travel/dr-1-1280.webp" srcset="images/travel/dr-1-640.webp 640w, images/travel/dr-1-1280.webp 1280w, images/travel/dr-1.webp 2305w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/dr-1.webp" alt="Dominican Republic sunset path" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇩🇴 Punta Cana, Dominican Republic</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/dr-2.webp" alt="Dominican Republic stone stairs at night" class="slide-img" loading="lazy" decoding="async" />
+              <img width="2285" height="3465" src="images/travel/dr-2-1280.webp" srcset="images/travel/dr-2-640.webp 640w, images/travel/dr-2-1280.webp 1280w, images/travel/dr-2.webp 2285w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/dr-2.webp" alt="Dominican Republic stone stairs at night" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇩🇴 Punta Cana, Dominican Republic</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/dr-3.webp" alt="Dominican Republic ocean sun" class="slide-img" loading="lazy" decoding="async" />
+              <img width="2285" height="3465" src="images/travel/dr-3-1280.webp" srcset="images/travel/dr-3-640.webp 640w, images/travel/dr-3-1280.webp 1280w, images/travel/dr-3.webp 2285w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/dr-3.webp" alt="Dominican Republic ocean sun" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇩🇴 Punta Cana, Dominican Republic</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/dr-4.webp" alt="Dominican Republic bamboo arch green LEDs" class="slide-img" loading="lazy" decoding="async" />
+              <img width="2285" height="3465" src="images/travel/dr-4-1280.webp" srcset="images/travel/dr-4-640.webp 640w, images/travel/dr-4-1280.webp 1280w, images/travel/dr-4.webp 2285w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/dr-4.webp" alt="Dominican Republic bamboo arch green LEDs" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇩🇴 Punta Cana, Dominican Republic</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/dr-5.webp" alt="Dominican Republic airport sunset" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1177" height="1600" src="images/travel/dr-5-640.webp" srcset="images/travel/dr-5-640.webp 640w, images/travel/dr-5.webp 1177w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/dr-5.webp" alt="Dominican Republic airport sunset" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇩🇴 Punta Cana, Dominican Republic</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/dr-6.webp" alt="Dominican Republic boats on ocean" class="slide-img" loading="lazy" decoding="async" />
+              <img width="2400" height="1595" src="images/travel/dr-6-1280.webp" srcset="images/travel/dr-6-640.webp 640w, images/travel/dr-6-1280.webp 1280w, images/travel/dr-6.webp 2400w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/dr-6.webp" alt="Dominican Republic boats on ocean" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇩🇴 Punta Cana, Dominican Republic</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-1.webp" alt="Nigeria traditional attire" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1232" height="816" src="images/travel/nigeria-1-640.webp" srcset="images/travel/nigeria-1-640.webp 640w, images/travel/nigeria-1.webp 1232w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-1.webp" alt="Nigeria traditional attire" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-2.webp" alt="Nigeria ceremony" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1232" height="816" src="images/travel/nigeria-2-640.webp" srcset="images/travel/nigeria-2-640.webp 640w, images/travel/nigeria-2.webp 1232w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-2.webp" alt="Nigeria ceremony" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-3.webp" alt="Nigeria matching turquoise outfits" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1232" height="816" src="images/travel/nigeria-3-640.webp" srcset="images/travel/nigeria-3-640.webp 640w, images/travel/nigeria-3.webp 1232w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-3.webp" alt="Nigeria matching turquoise outfits" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-4.webp" alt="Nigeria traditional celebration" class="slide-img" loading="lazy" decoding="async" />
+              <img width="761" height="1232" src="images/travel/nigeria-4-640.webp" srcset="images/travel/nigeria-4-640.webp 640w, images/travel/nigeria-4.webp 761w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-4.webp" alt="Nigeria traditional celebration" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-5.webp" alt="Nigeria chiefs and elders ceremony" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1232" height="816" src="images/travel/nigeria-5-640.webp" srcset="images/travel/nigeria-5-640.webp 640w, images/travel/nigeria-5.webp 1232w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-5.webp" alt="Nigeria chiefs and elders ceremony" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-6.webp" alt="Nigeria wedding greeting" class="slide-img" loading="lazy" decoding="async" />
+              <img width="816" height="1232" src="images/travel/nigeria-6-640.webp" srcset="images/travel/nigeria-6-640.webp 640w, images/travel/nigeria-6.webp 816w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-6.webp" alt="Nigeria wedding greeting" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-7.webp" alt="Nigeria ceremony handshake" class="slide-img" loading="lazy" decoding="async" />
+              <img width="816" height="1232" src="images/travel/nigeria-7-640.webp" srcset="images/travel/nigeria-7-640.webp 640w, images/travel/nigeria-7.webp 816w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-7.webp" alt="Nigeria ceremony handshake" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-8.webp" alt="Nigeria white lace outfits" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1232" height="816" src="images/travel/nigeria-8-640.webp" srcset="images/travel/nigeria-8-640.webp 640w, images/travel/nigeria-8.webp 1232w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-8.webp" alt="Nigeria white lace outfits" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-9.webp" alt="Nigeria group photo" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1600" height="1200" src="images/travel/nigeria-9-1280.webp" srcset="images/travel/nigeria-9-640.webp 640w, images/travel/nigeria-9-1280.webp 1280w, images/travel/nigeria-9.webp 1600w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-9.webp" alt="Nigeria group photo" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-10.webp" alt="Lagos highway at night" class="slide-img" loading="lazy" decoding="async" />
-              <span class="slide-caption">🇳🇬 Nigeria — Lagos streets</span>
+              <img width="1200" height="2208" src="images/travel/nigeria-10-640.webp" srcset="images/travel/nigeria-10-640.webp 640w, images/travel/nigeria-10.webp 1200w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-10.webp" alt="Lagos highway at night" class="slide-img" loading="lazy" decoding="async" />
+              <span class="slide-caption">🇳🇬 Nigeria: Lagos streets</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-11.webp" alt="Nigeria" class="slide-img" loading="lazy" decoding="async" />
+              <img width="816" height="1232" src="images/travel/nigeria-11-640.webp" srcset="images/travel/nigeria-11-640.webp 640w, images/travel/nigeria-11.webp 816w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-11.webp" alt="Nigeria" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/nigeria-12.webp" alt="Nigeria" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1280" height="1162" src="images/travel/nigeria-12-640.webp" srcset="images/travel/nigeria-12-640.webp 640w, images/travel/nigeria-12.webp 1280w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/nigeria-12.webp" alt="Nigeria" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇳🇬 Nigeria</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/sa-1.webp" alt="South Africa" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1170" height="864" src="images/travel/sa-1-640.webp" srcset="images/travel/sa-1-640.webp 640w, images/travel/sa-1.webp 1170w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/sa-1.webp" alt="South Africa" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇿🇦 South Africa</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/sa-2.webp" alt="South Africa" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1170" height="870" src="images/travel/sa-2-640.webp" srcset="images/travel/sa-2-640.webp 640w, images/travel/sa-2.webp 1170w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/sa-2.webp" alt="South Africa" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇿🇦 South Africa</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/sa-3.webp" alt="South Africa" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1170" height="748" src="images/travel/sa-3-640.webp" srcset="images/travel/sa-3-640.webp 640w, images/travel/sa-3.webp 1170w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/sa-3.webp" alt="South Africa" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇿🇦 South Africa</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/sa-4.webp" alt="South Africa" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1170" height="777" src="images/travel/sa-4-640.webp" srcset="images/travel/sa-4-640.webp 640w, images/travel/sa-4.webp 1170w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/sa-4.webp" alt="South Africa" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇿🇦 South Africa</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/lewiston-1.webp" alt="Lewiston, ME" class="slide-img" loading="lazy" decoding="async" />
-              <span class="slide-caption">🇺🇸 Lewiston, ME</span>
-            </div>
-          </div>
-          <div class="slide">
-            <div class="slide-img-wrap">
-              <img src="images/travel/IMG_3670.webp" alt="Dallas, Texas" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1200" height="1600" src="images/travel/IMG_3670-640.webp" srcset="images/travel/IMG_3670-640.webp 640w, images/travel/IMG_3670.webp 1200w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/IMG_3670.webp" alt="Dallas, Texas" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇺🇸 Dallas, TX</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/IMG_3752.webp" alt="Dallas, Texas" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1200" height="1600" src="images/travel/IMG_3752-640.webp" srcset="images/travel/IMG_3752-640.webp 640w, images/travel/IMG_3752.webp 1200w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/IMG_3752.webp" alt="Dallas, Texas" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇺🇸 Dallas, TX</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/IMG_3803.webp" alt="Dallas, Texas" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1200" height="1600" src="images/travel/IMG_3803-640.webp" srcset="images/travel/IMG_3803-640.webp 640w, images/travel/IMG_3803.webp 1200w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/IMG_3803.webp" alt="Dallas, Texas" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇺🇸 Dallas, TX</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/IMG_3629.webp" alt="Orlando, Florida" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1600" height="1200" src="images/travel/IMG_3629-1280.webp" srcset="images/travel/IMG_3629-640.webp 640w, images/travel/IMG_3629-1280.webp 1280w, images/travel/IMG_3629.webp 1600w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/IMG_3629.webp" alt="Orlando, Florida" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇺🇸 Orlando, FL</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/IMG_5334.webp" alt="Orlando, Florida" class="slide-img" loading="lazy" decoding="async" />
+              <img width="2400" height="3200" src="images/travel/IMG_5334-1280.webp" srcset="images/travel/IMG_5334-640.webp 640w, images/travel/IMG_5334-1280.webp 1280w, images/travel/IMG_5334.webp 2400w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/IMG_5334.webp" alt="Orlando, Florida" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇺🇸 Orlando, FL</span>
             </div>
           </div>
           <div class="slide">
             <div class="slide-img-wrap">
-              <img src="images/travel/IMG_8045.webp" alt="Manhattan, New York" class="slide-img" loading="lazy" decoding="async" />
+              <img width="1200" height="1600" src="images/travel/IMG_8045-640.webp" srcset="images/travel/IMG_8045-640.webp 640w, images/travel/IMG_8045.webp 1200w" sizes="(max-width: 1220px) 100vw, 1180px" data-full="images/travel/IMG_8045.webp" alt="Manhattan, New York" class="slide-img" loading="lazy" decoding="async" />
               <span class="slide-caption">🇺🇸 Manhattan, NY</span>
             </div>
           </div>
-        </div><!-- /.slides-track -->
-
-        <button class="slide-arrow right" onclick="shiftSlide('intl', 1)" aria-label="Next photo">&#8250;</button>
-        <!-- Dot navigation: JS populates this with one dot per slide.
-             display:none keeps it hidden (the JS-built dots render elsewhere). -->
-        <div id="intl-dots" style="display:none"></div>
+          </div>
+          <button class="slide-arrow right" type="button" data-dir="1" aria-label="Next photo">&#8250;</button>
+          <div class="slide-controls">
+            <button type="button" class="slide-pause" id="intl-pause" aria-pressed="false">Pause</button>
+            <div id="intl-dots" class="slide-dots"></div>
+          </div>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ── BOOKS ──────────────────────────────────────────────────────
-       Each book is displayed as a CSS-drawn "3D book" with a spine and cover.
-       data-score="4.3" stores the rating — JS reads it to render star icons. -->
-  <section id="books" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Books</h2>
-      <p class="section-sub">Currently reading &amp; recently finished</p>
-      <div class="books-row">
+    <!-- ── BOOKS ─────────────────────────────────────────────────── -->
+    <section class="section" id="books" aria-labelledby="booksTitle">
+      <div class="container">
+        <h2 class="gloss" id="booksTitle"><span class="gloss-ig" lang="ig" translate="no">Akwụkwọ</span> <span class="gloss-en">books</span></h2>
+        <p class="section-sub">What I’ve read lately, rated out of 5.</p>
+        <div class="books-row">
         <div class="book-card">
           <div class="book-visual">
             <!-- Colored left strip (the spine) + front cover panel -->
@@ -964,7 +1065,7 @@
           </div>
           <div class="book-meta">
             <p class="book-label">Last Read</p>
-            <div class="star-rating" data-score="3">
+            <div class="star-rating" aria-hidden="true" data-score="3">
               <!-- Stars rendered by JS -->
             </div>
             <p class="book-score">3 / 5</p>
@@ -981,7 +1082,7 @@
           </div>
           <div class="book-meta">
             <p class="book-label">Last Read</p>
-            <div class="star-rating" data-score="3.5">
+            <div class="star-rating" aria-hidden="true" data-score="3.5">
               <!-- Stars rendered by JS -->
             </div>
             <p class="book-score">3.5 / 5</p>
@@ -992,14 +1093,14 @@
           <div class="book-visual">
             <div class="book-spine-bar"></div>
             <div class="book-cover-front">
-              <p class="book-cover-title">Can't Hurt Me</p>
+              <p class="book-cover-title">Can’t Hurt Me</p>
               <p class="book-cover-author">David Goggins</p>
               <p class="book-cover-sub">Master Your Mind and Defy the Odds</p>
             </div>
           </div>
           <div class="book-meta">
             <p class="book-label">Last Read</p>
-            <div class="star-rating" data-score="4.9">
+            <div class="star-rating" aria-hidden="true" data-score="4.9">
               <!-- Stars rendered by JS -->
             </div>
             <p class="book-score">4.9 / 5</p>
@@ -1017,153 +1118,141 @@
           </div>
           <div class="book-meta">
             <p class="book-label">Last Read</p>
-            <div class="star-rating" data-score="4.3">
+            <div class="star-rating" aria-hidden="true" data-score="4.3">
               <!-- Stars rendered by JS -->
             </div>
             <p class="book-score">4.3 / 5</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── MODELING / PICTURES ──────────────────────────────────────────
-       Click handling for every photo here (featured + grid) is wired up
-       in JS by initModelingLightbox(), which reads these elements from
-       the DOM in order rather than relying on hand-typed indexes. -->
-  <section id="modeling" class="section">
-    <div class="container">
-      <h2 class="section-title">Pictures Through The Years</h2>
-      <p class="section-sub">In front of the lens &middot; <a href="/modeling/" class="link">View Full Modeling Portfolio ↗</a></p>
-
-      <div class="model-featured">
-        <div class="model-ph model-ph-featured">
-          <img src="images/modeling/modeling-4.webp" alt="Blue and orange dramatic lighting" loading="lazy" decoding="async" />
         </div>
       </div>
+    </section>
 
-      <div class="model-grid" id="modelGrid">
-        <div class="model-ph">
-          <img src="images/modeling/modeling-1.webp" alt="Traditional attire on stage" loading="lazy" decoding="async" style="object-position: center 28%;" />
+    <!-- ── QUOTES rotator ────────────────────────────────────────── -->
+    <section class="section quotes-band" id="quotes" aria-labelledby="quotesTitle">
+      <div class="container narrow">
+        <h2 class="gloss" id="quotesTitle"><span class="gloss-ig" lang="ig" translate="no">Okwu</span> <span class="gloss-en">words that stuck</span></h2>
+        <div class="quote-stage" aria-hidden="true">
+          <div class="quote-box">
+            <blockquote class="quote-text-wrap">
+              <span id="quoteDisplay" class="quote-typed-text"></span>
+            </blockquote>
+            <p class="quote-attribution" id="quoteAttr"></p>
+          </div>
+          <div class="quote-box quote-sizer" id="quoteSizer">
+            <blockquote class="quote-text-wrap"><span class="quote-sizer-text"></span></blockquote>
+            <p class="quote-attribution">&nbsp;</p>
+          </div>
         </div>
-        <div class="model-ph">
-          <img src="images/modeling/modeling-2.webp" alt="Rewrite Romance editorial" loading="lazy" decoding="async" />
+        <div class="quote-controls">
+          <button type="button" class="btn btn-ghost" id="quotePause" aria-pressed="false">Pause</button>
+          <button type="button" class="btn btn-ghost" id="quoteNext">Next Quote</button>
+          <button type="button" class="btn btn-outline-light" id="quoteAllBtn" aria-expanded="false" aria-controls="quoteAll">See All 24</button>
         </div>
-        <div class="model-ph">
-          <img src="images/modeling/modeling-3.webp" alt="Chika & Mayowa wedding" loading="lazy" decoding="async" />
-        </div>
-        <div class="model-ph">
-          <img src="images/modeling/modeling-5.webp" alt="Modeling photo 5" loading="lazy" decoding="async" />
-        </div>
-        <!-- %20 in the filename = a URL-encoded space. Browsers require spaces
-             in URLs to be written as %20. -->
-        <div class="model-ph">
-          <img src="images/modeling/Magazine%20cover%201%20-557.webp" alt="Magazine cover" loading="lazy" decoding="async" style="object-position: center 10%;" />
-        </div>
-        <div class="model-ph">
-          <img src="images/modeling/modeling-6.webp" alt="Photo" loading="lazy" decoding="async" />
-        </div>
-        <div class="model-ph">
-          <img src="images/modeling/modeling-7.webp" alt="Photo" loading="lazy" decoding="async" />
-        </div>
-        <div class="model-ph">
-          <img src="images/modeling/modeling-8.webp" alt="Photo" loading="lazy" decoding="async" />
+        <div class="quote-all" id="quoteAll">
+          <div class="quote-all-inner">
+            <ol class="quote-list" id="quoteList">
+              <li><q>If you think you are too small to make a difference, you haven’t spent a night with a mosquito.</q><span class="quote-list-attr">Mom</span></li>
+              <li><q>Smart people learn from their mistakes; wise people learn from the mistakes of others.</q><span class="quote-list-attr">Charlamagne tha God</span></li>
+              <li><q>Four quarters are better than one-hundred pennies.</q><span class="quote-list-attr">Mom; African Proverbs</span></li>
+              <li><q>You don’t realize now what I am doing, but later you will understand.</q><span class="quote-list-attr">John 13:7</span></li>
+              <li><q>A man who stands for nothing will fall for anything.</q><span class="quote-list-attr">Malcolm X</span></li>
+              <li><q>Easy day, hard life. Hard today, easy life.</q></li>
+              <li><q>Being in a relationship is proving that you can love yourself and others.</q></li>
+              <li><q>A knowledgeable person learns while a wise person unlearns.</q></li>
+              <li><q>The little things help you celebrate the big things along the way.</q></li>
+              <li><q>The grass doesn’t need to be greener.</q></li>
+              <li><q>They will pay one of us to kill one of us, just to say it was one of us.</q><span class="quote-list-attr">Malcolm X</span></li>
+              <li><q>Imagine everyone is pointing a gun at your head. It’s up to you how many bullets you give them.</q><span class="quote-list-attr">Triple H</span></li>
+              <li><q>When I was born, I looked like my parents. When I die, I’ll look like my decisions.</q></li>
+              <li><q>The grass is greener on the other side because it’s fertilized with bs.</q></li>
+              <li><q>Water seeks its own level.</q></li>
+              <li><q>If you are lonely when you are alone then you are in bad company.</q><span class="quote-list-attr">Jean-Paul Sartre</span></li>
+              <li><q>If you aim at nothing, you hit nothing.</q></li>
+              <li><q>There’s nothing wrong with limits as long as you set them.</q></li>
+              <li><q>I was in darkness but I took three steps and found myself in paradise. The first step was a good thought, the second a good word, and the third, a good deed.</q><span class="quote-list-attr">Zoroastrian proverb</span></li>
+              <li><q>People are more likely to do what you want them to do when they were included in the process.</q></li>
+              <li><q>To treat your children all the same, you have to treat them differently.</q></li>
+              <li><q>If you realized how powerful your thoughts are, you would never think a negative thought.</q></li>
+              <li><q>You are what you try.</q></li>
+              <li><q>Effort without execution gets you sweaty.</q></li>
+            </ol>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Full-screen photo overlay. Clicking the background closes it;
-           e.stopPropagation() in the arrow/close handlers (script.js) keeps
-           clicks on them from bubbling up and closing it too. -->
-      <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close photo viewer">✕</button>
-        <button class="lightbox-arrow left"  onclick="lbShift(event, -1)" aria-label="Previous photo">&#8249;</button>
-        <img class="lightbox-img" id="lightboxImg" src="" alt="Modeling photo" />
-        <button class="lightbox-arrow right" onclick="lbShift(event,  1)" aria-label="Next photo">&#8250;</button>
-        <p class="lightbox-caption" id="lightboxCaption"></p>
-      </div>
-    </div>
-  </section>
-
-    </div><!-- /.more-about-inner -->
-  </div><!-- /#moreAboutWrapper -->
-
-  <!-- ── IMPACTFUL QUOTES ─────────────────────────────────────────────
-       Sits just above Contact so the page's last word is an invitation
-       to reach out, not an unattributed aphorism. -->
-  <section id="quotes" class="section">
-    <div class="container">
-      <h2 class="section-title">Impactful Quotes</h2>
-      <p class="section-sub">Words that stuck</p>
-      <div class="quote-stage">
-        <blockquote class="quote-text-wrap">
-          <span id="quoteDisplay" class="quote-typed-text"></span><span class="quote-cursor">|</span>
-        </blockquote>
-        <p class="quote-attribution" id="quoteAttr"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CONTACT ────────────────────────────────────────────────────
-       Sends messages via the FormSubmit.co service (see script.js).
-       novalidate disables the browser's default validation UI so the
-       JavaScript can handle errors with its own styled messages instead. -->
-  <section id="contact" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">Contact Me</h2>
-      <p class="section-sub">Let's connect. I'm looking forward to hearing from you!</p>
-      <div class="contact-layout">
+    <!-- ── CONTACT (FormSubmit, see script.js) ───────────────────── -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container contact-layout">
+        <div class="contact-intro">
+          <h2 class="gloss" id="contactTitle"><span class="gloss-ig" lang="ig" translate="no">Kpọtụrụ m</span> <span class="gloss-en">let’s talk</span></h2>
+          <p class="lede">AI research, a project, a recommendation, or an argument about the anime list.</p>
+          <button type="button" class="contact-card" id="copyEmailBtn" aria-label="Copy email address">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">Chidumeh@gmail.com</span>
+            <span class="contact-copy-hint">Click to copy</span>
+          </button>
+          <a href="mailto:Chidumeh@gmail.com" class="contact-mail-link">Open in your mail app</a>
+        </div>
 
         <form class="contact-form" id="contactForm" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="contactHoney">Leave this empty</label>
+            <input type="text" id="contactHoney" name="_honey" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="form-group">
             <label for="contactName">Name</label>
-            <input type="text" id="contactName" name="name" placeholder="Your name" required />
+            <input type="text" id="contactName" name="name" autocomplete="name" placeholder="Ada Lovelace…" required aria-describedby="contactNameErr" />
+            <p class="field-error" id="contactNameErr" hidden>Please add your name.</p>
           </div>
           <div class="form-group">
             <label for="contactEmail">Email</label>
-            <input type="email" id="contactEmail" name="email" placeholder="your@email.com" required />
+            <input type="email" id="contactEmail" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com…" required aria-describedby="contactEmailErr" />
+            <p class="field-error" id="contactEmailErr" hidden>Please add an email I can reply to.</p>
           </div>
           <div class="form-group">
             <label for="contactMessage">Message</label>
-            <textarea id="contactMessage" name="message" rows="5" placeholder="What's on your mind?" required></textarea>
+            <textarea id="contactMessage" name="message" rows="5" autocomplete="off" placeholder="What’s on your mind…" required aria-describedby="contactMessageErr"></textarea>
+            <p class="field-error" id="contactMessageErr" hidden>Please write a message.</p>
           </div>
           <button type="submit" class="contact-submit">
             <span class="submit-text">Send Message</span>
             <span class="submit-loading" hidden>Sending…</span>
           </button>
-          <p class="form-success" hidden>✓ Message sent! I'll get back to you soon.</p>
-          <p class="form-error" hidden>Something went wrong. <a href="mailto:Chidumeh@gmail.com">Email me directly ↗</a></p>
+          <p class="form-success" role="status" hidden>Message sent. I’ll get back to you soon.</p>
+          <p class="form-error" role="alert" hidden>The message didn’t go through. <a href="mailto:Chidumeh@gmail.com">Email me directly</a> instead.</p>
         </form>
-
-        <div class="contact-aside">
-          <button type="button" class="contact-card" onclick="copyEmail()" aria-label="Copy email address">
-            <div class="contact-icon">✉</div>
-            <div class="contact-label">Email</div>
-            <div class="contact-value">Chidumeh@gmail.com</div>
-            <span class="contact-copy-hint">click to copy</span>
-          </button>
-          <a href="mailto:Chidumeh@gmail.com" class="contact-mail-link">open in mail app ↗</a>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+
+  </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p class="footer-name">Chidubem Umeh</p>
+      <p class="footer-name"><span lang="ig" translate="no">Daalụ</span>, thanks for visiting.</p>
       <div class="footer-links">
-        <a href="https://github.com/Chidubem5" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/chidubem-umeh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/Chidubem5" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/chidubem-umeh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/modeling/">Modeling Portfolio</a>
       </div>
-      <!-- #year is empty here; script.js fills in the current year -->
       <p class="footer-copy">&copy; <span id="year"></span> Chidubem Umeh</p>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
-  <!-- At the end of body so the DOM exists before script.js runs against it -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo viewer">✕</button>
+    <button class="lightbox-arrow left" id="lightboxPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" alt="" />
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-arrow right" id="lightboxNext" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
 
+  <script src="lightbox.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,87 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modeling Portfolio · Chidubem Umeh</title>
-  <meta name="description" content="Modeling portfolio of Chidubem Umeh, featuring editorial, print, and stage work." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Modeling portfolio · Chidubem Umeh</title>
+  <meta name="description" content="Modeling portfolio of Chidubem Umeh: runway, editorial, print and stage work." />
+  <meta name="theme-color" content="#D9C2AE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#17100D" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://chidu.dev/modeling/" />
-  <link rel="icon" type="image/png" href="../images/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2" />
 
-  <!-- Open Graph / Twitter Card -->
-  <meta property="og:title" content="Modeling Portfolio · Chidubem Umeh" />
-  <meta property="og:description" content="Editorial, print, and stage modeling work." />
-  <meta property="og:image" content="https://chidu.dev/images/modeling/modeling-4.webp" />
+  <meta property="og:title" content="Modeling portfolio · Chidubem Umeh" />
+  <meta property="og:description" content="Runway, editorial, print and stage work." />
+  <meta property="og:image" content="https://chidu.dev/images/og-modeling.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://chidu.dev/modeling/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://chidu.dev/images/og-modeling.jpg" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
+  <script>
+    (function () {
+      var s = null; try { s = localStorage.getItem('themeOverride'); } catch (e) {}
+      var h = new Date().getHours();
+      document.documentElement.setAttribute('data-theme',
+        (s === 'light' || s === 'dark') ? s : (h >= 6 && h < 18 ? 'light' : 'dark'));
+    })();
+  </script>
+  <link rel="preload" href="/fonts/bricolage-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="modeling.css" />
 </head>
 <body>
+  <a class="skip-link" href="#gallery">Skip to photos</a>
 
-  <a class="back-link" href="/">&larr; chidu.dev</a>
-
-  <!-- ── HERO ── -->
-  <header class="hero">
-    <img src="../images/modeling/modeling-4.webp" alt="Chidubem Umeh, dramatic blue and orange lighting portrait" />
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="hero-label">Modeling Portfolio</p>
-      <h1 class="hero-name">Chidubem<br />Umeh</h1>
-    </div>
-    <div class="hero-scroll" aria-hidden="true">
-      <span>scroll</span>
-      <div class="hero-scroll-line"></div>
-    </div>
+  <header class="navbar mp-nav" id="navbar">
+    <a class="nav-brand" translate="no" href="/">← chidu.dev</a>
+    <nav class="nav-links mp-links" aria-label="Main">
+      <a href="/#photos">Photos</a>
+      <a href="/#about">About</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" title="Dark mode" aria-label="Dark mode" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="/#contact" class="nav-cta">Let’s Talk</a>
   </header>
 
-  <!-- ── STATEMENT ── -->
-  <section class="statement reveal">
-    <p>
-      Nigerian-American athlete who enjoys runway, commercial, and editorial
-      shoots. A running collection of editorial, print, and stage work,
-      selected pieces from the last few years.
-    </p>
-    <div class="statement-cta">
-      <a href="Umeh_CompCard.pdf" download="Umeh_CompCard.pdf" class="comp-card-btn">
-        &#8595; Take My Comp Card
-      </a>
-    </div>
-  </section>
+  <main id="main">
+    <section class="mp-hero" aria-labelledby="mpTitle">
+      <img class="mp-hero-img" src="../images/modeling/modeling-4.webp" width="1070" height="689"
+           alt="Chidubem Umeh in profile, lit in blue and orange" fetchpriority="high" />
+      <div class="mp-hero-text">
+        <p class="mp-label">Modeling portfolio</p>
+        <h1 class="mp-name" translate="no" id="mpTitle">Chidubem Umeh</h1>
+      </div>
+    </section>
 
-  <!-- ── GALLERY, populated entirely from GALLERY in modeling.js.
-       Edit that one array to swap in new photos, nothing here needs
-       to change. ── -->
-  <main>
-    <section class="gallery">
+    <section class="section mp-statement">
+      <div class="container narrow">
+        <p class="lede">Nigerian-American athlete who enjoys runway, commercial and editorial shoots. A running collection of editorial, print and stage work from the last few years.</p>
+        <p><a href="Umeh_CompCard.pdf" download="Umeh_CompCard.pdf" class="btn btn-primary">Download My Comp Card (PDF)</a></p>
+      </div>
+    </section>
+
+    <section class="mp-gallery" id="gallery" aria-label="Photos" tabindex="-1">
+      <!-- Built from GALLERY in modeling.js: edit that one array to change photos. -->
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
   </main>
 
-  <!-- ── LIGHTBOX ── -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&#10005;</button>
-    <button class="lightbox-arrow left" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
-    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
-    <button class="lightbox-arrow right" id="lightboxNext" aria-label="Next photo">&#8250;</button>
-    <p class="lightbox-meta" id="lightboxMeta"></p>
-  </div>
-
-  <!-- ── FOOTER ── -->
-  <footer class="site-footer">
-    <a href="/">chidu.dev</a>
-    <span class="footer-dot">&middot;</span>
-    <a href="mailto:Chidumeh@gmail.com">Chidumeh@gmail.com</a>
-    <span class="footer-dot">&middot;</span>
-    <a href="https://www.linkedin.com/in/chidubem-umeh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <p class="footer-copy">&copy; 2026 Chidubem Umeh</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-name"><span lang="ig" translate="no">Daalụ</span>, thanks for looking.</p>
+      <div class="footer-links">
+        <a href="/">chidu.dev</a>
+        <a href="https://www.linkedin.com/in/chidubem-umeh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Chidubem Umeh</p>
+    </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo viewer">✕</button>
+    <button class="lightbox-arrow left" id="lightboxPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" alt="" />
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-arrow right" id="lightboxNext" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="/lightbox.js"></script>
   <script src="modeling.js"></script>
 </body>
 </html>
