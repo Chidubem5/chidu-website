@@ -194,6 +194,8 @@ button { font: inherit; }
 .nav-brand { font-weight: 750; text-decoration: none; white-space: nowrap; padding-right: .9rem; margin-right: .3rem;
              border-right: 1px solid rgba(255,255,255,.18); }
 .nav-dot { color: #E3938F; }
+.brand-short { display: none; }
+@media (max-width: 640px) { .brand-short { display: inline; } }
 .nav-links { display: flex; }
 .nav-links a, .nav-toggle { color: inherit; text-decoration: none; padding: .6rem .75rem; border-radius: 999px; opacity: .85;
                             background: none; border: 0; cursor: pointer; white-space: nowrap; }
@@ -695,6 +697,18 @@ a, button, [role="button"], summary, label { touch-action: manipulation; -webkit
   .nav-toggle { padding: .55rem .5rem; font-size: .88rem; }
   .nav-cta { padding: .6rem .8rem; font-size: .88rem; }
   .theme-btn { width: 36px; height: 36px; }
+  /* Phone nav: a full-width bar whose parts never overflow it. The brand
+     shortens to "Chidu." and gives way first; the menu, theme switch and
+     "Let's Talk" keep their size. */
+  .navbar { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); transform: none;
+            max-width: none; padding-right: .4rem; gap: .25rem; }
+  .nav-brand { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-right: 0; font-size: 1rem; }
+  .brand-full, .toggle-all { display: none; }
+  .nav-dropdown, .theme-btn, .nav-cta { flex: none; }
+  .nav-cta { margin-left: 0; }
+  /* The menu hangs from the whole bar, not the narrow toggle, so it stays on screen. */
+  .nav-dropdown { position: static; }
+  .dropdown-menu { right: 0; left: auto; width: min(300px, 100%); min-width: 0; }
   /* Mobile hero stacks in reading order: name, you, then the text. */
   .hero { height: auto; min-height: 0; display: flex; flex-direction: column; padding-top: 92px; }
   .hero-title { position: relative; top: auto; }

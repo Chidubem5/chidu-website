@@ -52,6 +52,7 @@
 
 @media (max-width: 720px) {
   .mp-links { display: none; }
+  .mp-nav .nav-brand { border-right: 0; }
   .mp-hero { height: min(78svh, 640px); }
   .mp-hero-img { object-position: 28% 40%; }
   .gallery-grid { grid-template-columns: 1fr; }
